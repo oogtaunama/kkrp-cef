@@ -135,7 +135,7 @@
         if (name.includes('pil') || name.includes('vitamin') || name.includes('obat')) return ItemIcons.med_pills;
 
         if (name.includes('ammo') || name.includes('peluru') || name.includes('clip')) return ItemIcons.weap_ammo;
-        if (name.includes('gun') || name.includes('shotgun') || name.includes('pistol') || name.includes('rifle') || name.includes('weapon')) return ItemIcons.weap_gun;
+        if (name.includes('gun') || name.includes('shotgun') || name.includes('pistol') || name.includes('rifle') || name.includes('weapon') || name.includes('glock') || name.includes('colt') || name.includes('python') || name.includes('scar') || name.includes('m4a1') || name.includes('ak-47') || name.includes('ak47') || name.includes('as val')) return ItemIcons.weap_gun;
 
         if (name.includes('toolkit') || name.includes('kunci') || name.includes('obeng') || name.includes('linggis')) return ItemIcons.tool_wrench;
         if (name.includes('ember_terisi') || (name.includes('ember') && name.includes('isi'))) return ItemIcons.tool_bucket_filled;
@@ -278,6 +278,19 @@
         'ammo_sentinel': 'ammo_sentinel',
         'ammo_overdrive': 'ammo_overdrive',
         'ammo_ironclad': 'ammo_ironclad',
+        // FiveM-Style Custom Weapons & Ammo
+        'glock_19': 'glock_19.svg',
+        'colt_python_357': 'colt_python_357.svg',
+        'pump_shotgun': 'pump_shotgun.svg',
+        'm4a1_carbine': 'm4a1_carbine.svg',
+        'fn_scarl_godzilla': 'fn_scarl_godzilla.svg',
+        'ak47': 'ak47.svg',
+        'as_val_integral': 'as_val_integral.svg',
+        'ammo_9mm': 'ammo_9x19mm.png',
+        'ammo_357_magnum': 'ammo_50_ae.png',
+        'ammo_12_gauge': 'shotgun_ammo.png',
+        'ammo_556mm': 'rifle_ammo.png',
+        'ammo_762mm': 'ammo_762x39mm.png',
         'daun_ganja': 'daun_ganja',
         'bibit_kanabis': 'bibit_kanabis',
         'marijuana': 'marijuana',
@@ -351,7 +364,7 @@
 
         const mapped = ITEM_IMAGE_MAP[clean];
         if (mapped) {
-            return `img/items/${mapped}.png`;
+            return mapped.includes('.') ? `img/items/${mapped}` : `img/items/${mapped}.png`;
         }
 
         return `img/items/${clean}.png`;
@@ -363,7 +376,7 @@
         if (name.includes('air') || name.includes('cola') || name.includes('coffee') || name.includes('sprunk') || name.includes('milkshake')) return 'Minuman';
         if (name.includes('phone') || name.includes('radio') || name.includes('tablet')) return 'Elektronik';
         if (name.includes('medkit') || name.includes('perban') || name.includes('vitamin') || name.includes('pil')) return 'Medis';
-        if (name.includes('ammo') || name.includes('gun') || name.includes('pistol')) return 'Senjata';
+        if (name.includes('ammo') || name.includes('gun') || name.includes('pistol') || name.includes('glock') || name.includes('colt') || name.includes('python') || name.includes('scar') || name.includes('m4a1') || name.includes('ak') || name.includes('shotgun') || name.includes('val')) return 'Senjata';
         if (name.includes('kayu') || name.includes('batu') || name.includes('besi') || name.includes('emas') || name.includes('material')) return 'Material';
         if (name.includes('ganja') || name.includes('sabu') || name.includes('cocaine')) return 'Terlarang';
         return 'Peralatan';
@@ -733,6 +746,23 @@
                 this.body.lLeg = health;
                 this.body.rLeg = health;
                 this.renderBodyStatus();
+            });
+
+            window.CefBridge.on('server:updateWeaponEquip', (slotIndex, isEquipped, itemName, ammoCount) => {
+                const idx = parseInt(slotIndex, 10);
+                const equipped = Boolean(Number(isEquipped));
+                if (this.player && Array.isArray(this.player.slots)) {
+                    this.player.slots.forEach((s, i) => {
+                        if (s && s.exists) {
+                            if (equipped) {
+                                s.isEquipped = (i === idx);
+                            } else if (i === idx) {
+                                s.isEquipped = false;
+                            }
+                        }
+                    });
+                    this.renderPlayerSlots();
+                }
             });
 
             window.CefBridge.on('server:updateNearbyPlayers', (playersData) => {
@@ -1168,6 +1198,10 @@
                 slot.classList.add('active-selected');
             }
 
+            if (item && item.isEquipped) {
+                slot.classList.add('is-equipped');
+            }
+
             if (hotkeyNumber) {
                 const badge = document.createElement('span');
                 badge.className = 'slot-hotkey-badge';
@@ -1176,6 +1210,13 @@
             }
 
             if (item) {
+                if (item.isEquipped) {
+                    const eqBadge = document.createElement('span');
+                    eqBadge.className = 'slot-equipped-badge';
+                    eqBadge.textContent = 'EQUIPPED';
+                    slot.appendChild(eqBadge);
+                }
+
                 const qtyBadge = document.createElement('span');
                 qtyBadge.className = 'slot-qty-badge';
                 qtyBadge.textContent = `x${item.quantity}`;

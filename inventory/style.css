@@ -741,6 +741,31 @@ body {
     box-shadow: 0 0 18px var(--orange-glow);
 }
 
+.inv-slot.is-equipped {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(16, 28, 30, 0.92) 100%);
+    border: 1.5px solid #10b981;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.45), inset 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.slot-equipped-badge {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ecfdf5;
+    background: rgba(16, 185, 129, 0.85);
+    border: 1px solid #34d399;
+    padding: 1px 5px;
+    border-radius: 3px;
+    z-index: 4;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
 .inv-slot.empty {
     background: linear-gradient(135deg, rgba(14, 18, 27, 0.35) 0%, rgba(10, 13, 20, 0.5) 100%);
     border: 1px dashed rgba(255, 255, 255, 0.09);
