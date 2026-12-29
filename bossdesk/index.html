@@ -6,10 +6,7 @@
     <title>Boss Desk - Faction & Family Management</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../common/common.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-        * {
+    <style>* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -32,10 +29,8 @@
         .bossdesk-container {
             width: 980px;
             height: 590px;
-            background: rgba(12, 14, 19, 0.96);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 122, 24, 0.35);
+            background: rgba(14, 16, 20, 0.96);
+border: 1px solid rgba(255, 122, 24, 0.35);
             border-radius: 16px;
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             display: flex;
@@ -46,7 +41,7 @@
 
         body[data-type="badside"] .bossdesk-container {
             border-color: rgba(239, 68, 68, 0.4);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(239, 68, 68, 0.12);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
         }
 
         @keyframes modalPop {
@@ -71,7 +66,7 @@
         .faction-badge {
             display: inline-block;
             background: rgba(255, 122, 24, 0.15);
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 10px;
             font-weight: 700;
             padding: 4px 10px;
@@ -120,7 +115,7 @@
             font-weight: 600;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             align-items: center;
             gap: 12px;
@@ -136,14 +131,14 @@
         }
 
         .nav-btn.active {
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             color: #ffffff;
-            box-shadow: 0 6px 20px rgba(255, 122, 24, 0.4);
+            box-shadow: none;
         }
 
         body[data-type="badside"] .nav-btn.active {
-            background: linear-gradient(135deg, #dc2626, #ef4444);
-            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            background: linear-gradient(135deg, #dc2626, #e5484d);
+            box-shadow: none;
         }
 
         .sidebar-footer {
@@ -154,13 +149,13 @@
             width: 100%;
             background: rgba(239, 68, 68, 0.08);
             border: 1px solid rgba(239, 68, 68, 0.25);
-            color: #ef4444;
+            color: #e5484d;
             padding: 11px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -222,7 +217,7 @@
             border-radius: 12px;
             padding: 20px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             flex-direction: column;
             gap: 6px;
@@ -234,13 +229,13 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 3px; height: 100%;
-            background: #ff7a18;
+            background: #ff6b1a;
             opacity: 0;
             transition: opacity 0.2s;
         }
 
         body[data-type="badside"] .action-card::before {
-            background: #ef4444;
+            background: #e5484d;
         }
 
         .action-card:hover {
@@ -313,15 +308,15 @@
         }
 
         .vault-info .amount {
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 26px;
             font-weight: 700;
-            text-shadow: 0 0 20px rgba(255, 122, 24, 0.3);
+            text-shadow: none;
         }
 
         .vault-stats-box.dirty .amount {
-            color: #ef4444;
-            text-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+            color: #e5484d;
+            text-shadow: none;
         }
 
         /* Kontrol Badside Only */
@@ -377,7 +372,7 @@
         .member-rank-badge {
             display: inline-block;
             background: rgba(255, 122, 24, 0.15);
-            color: #ff9e44;
+            color: #ffad5a;
             padding: 3px 8px;
             border-radius: 6px;
             font-size: 11px;
@@ -397,23 +392,23 @@
             border-radius: 6px;
             font-size: 11px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             margin-right: 4px;
         }
 
         .member-actions-btn:hover {
-            background: #ff7a18;
-            border-color: #ff7a18;
+            background: #ff6b1a;
+            border-color: #ff6b1a;
         }
 
         body[data-type="badside"] .member-actions-btn:hover {
-            background: #ef4444;
-            border-color: #ef4444;
+            background: #e5484d;
+            border-color: #e5484d;
         }
 
         .member-actions-btn.danger:hover {
-            background: #ef4444 !important;
-            border-color: #ef4444 !important;
+            background: #e5484d !important;
+            border-color: #e5484d !important;
         }
 
         /* Modal Input Interaktif */
@@ -421,8 +416,7 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
-            display: none;
+display: none;
             justify-content: center;
             align-items: center;
             z-index: 100;
@@ -452,7 +446,7 @@
 
         .modal-input, .modal-select {
             width: 100%;
-            background: rgba(12, 14, 19, 0.85);
+            background: rgba(14, 16, 20, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 8px;
             padding: 12px 14px;
@@ -463,12 +457,12 @@
         }
 
         .modal-input:focus, .modal-select:focus {
-            border-color: #ff7a18;
+            border-color: #ff6b1a;
         }
 
         body[data-type="badside"] .modal-input:focus,
         body[data-type="badside"] .modal-select:focus {
-            border-color: #ef4444;
+            border-color: #e5484d;
         }
 
         .modal-actions {
@@ -479,7 +473,7 @@
 
         .btn-primary {
             flex: 1;
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             border: none;
             color: #ffffff;
             padding: 11px;
@@ -487,13 +481,13 @@
             font-weight: 600;
             font-size: 13px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 122, 24, 0.3);
-            transition: all 0.2s;
+            box-shadow: none;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
         }
 
         body[data-type="badside"] .btn-primary {
-            background: linear-gradient(135deg, #dc2626, #ef4444);
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            background: linear-gradient(135deg, #dc2626, #e5484d);
+            box-shadow: none;
         }
 
         .btn-primary:hover {
@@ -511,7 +505,7 @@
             font-weight: 600;
             font-size: 13px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
         }
 
         .btn-secondary:hover {

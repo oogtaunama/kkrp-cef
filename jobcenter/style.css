@@ -1,16 +1,16 @@
 /**
  * KKRP Modern Disnaker (Job Center) - FiveM NoPixel Orange Glassmorphism
- * Palet Warna: Oranye Muda (#ff9e44) & Oranye Hangat (#ff7a18)
+ * Palet Warna: Oranye Muda (#ffad5a) & Oranye Hangat (#ff6b1a)
  */
 
 :root {
-    --primary-orange: #ff9e44;
-    --primary-orange-warm: #ff7a18;
+    --primary-orange: #ffad5a;
+    --primary-orange-warm: #ff6b1a;
     --primary-orange-glow: rgba(255, 122, 24, 0.35);
     --primary-orange-subtle: rgba(255, 158, 68, 0.12);
     --primary-orange-border: rgba(255, 158, 68, 0.35);
 
-    --bg-dark-base: rgba(12, 14, 18, 0.94);
+    --bg-dark-base: rgba(14, 16, 20, 0.94);
     --bg-card: rgba(22, 26, 35, 0.75);
     --bg-card-hover: rgba(32, 38, 52, 0.9);
     --border-glass: rgba(255, 255, 255, 0.07);
@@ -20,7 +20,7 @@
     --text-muted: #64748b;
 
     --status-success: #10b981;
-    --status-danger: #ef4444;
+    --status-danger: #e5484d;
 
     --font-heading: 'Chakra Petch', sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -63,9 +63,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     justify-content: center;
     padding: 24px;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    position: fixed;
+position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
@@ -79,7 +77,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     background: var(--bg-dark-base);
     border: 1px solid var(--border-glass);
     border-radius: 16px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -105,7 +103,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     right: 10%;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--primary-orange), var(--primary-orange-warm), transparent);
-    box-shadow: 0 0 16px var(--primary-orange);
+    box-shadow: none;
 }
 
 /* Header */
@@ -135,7 +133,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     align-items: center;
     justify-content: center;
     color: var(--primary-orange);
-    box-shadow: 0 0 20px var(--primary-orange-glow);
+    box-shadow: none;
     flex-shrink: 0;
 }
 
@@ -223,7 +221,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
 
 .status-dot.active {
     background: var(--status-success);
-    box-shadow: 0 0 6px var(--status-success);
+    box-shadow: none;
 }
 
 .btn-close-jc {
@@ -237,13 +235,13 @@ body.in-game:not(.active) .jobcenter-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-close-jc:hover {
     background: rgba(239, 68, 68, 0.2);
     border-color: rgba(239, 68, 68, 0.4);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* 1 Layar Toolbar: Semua Karir Tanpa Tab Kategori */
@@ -337,7 +335,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     position: relative;
     cursor: pointer;
 }
@@ -346,18 +344,18 @@ body.in-game:not(.active) .jobcenter-wrapper {
     background: var(--bg-card-hover);
     border-color: rgba(255, 158, 68, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 14px var(--primary-orange-glow);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
 .job-card.selected {
     border-color: var(--primary-orange) !important;
     background: linear-gradient(135deg, rgba(255, 158, 68, 0.12), rgba(22, 26, 35, 0.95)) !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 122, 24, 0.45) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     transform: translateY(-2px);
 }
 
 .job-card.current-active {
-    border-color: #22c55e !important;
+    border-color: #34c77b !important;
     background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(22, 26, 35, 0.9)) !important;
 }
 
@@ -376,7 +374,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
 .badge-active {
     background: rgba(34, 197, 94, 0.15);
     border: 1px solid rgba(34, 197, 94, 0.35);
-    color: #22c55e;
+    color: #34c77b;
 }
 
 .badge-selected {
@@ -451,7 +449,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
 }
 
 .job-card.current-active .job-status-hint {
-    color: #22c55e;
+    color: #34c77b;
     font-weight: 600;
 }
 
@@ -467,7 +465,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-gps-card:hover {
@@ -514,21 +512,21 @@ body.in-game:not(.active) .jobcenter-wrapper {
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Tipe Gabung Pekerjaan */
 .btn-job-action.btn-join {
     background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-warm));
     border: none;
-    color: #0c0e12;
-    box-shadow: 0 4px 14px var(--primary-orange-glow);
+    color: #0d0f13;
+    box-shadow: none;
 }
 
 .btn-job-action.btn-join:hover {
     filter: brightness(1.12);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(255, 122, 24, 0.55);
+    box-shadow: none;
 }
 
 /* Tipe Keluar Pekerjaan */
@@ -536,13 +534,13 @@ body.in-game:not(.active) .jobcenter-wrapper {
     background: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.45);
     color: #fca5a5;
-    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+    box-shadow: none;
 }
 
 .btn-job-action.btn-leave:hover {
     background: rgba(239, 68, 68, 0.3);
     color: #ffffff;
-    border-color: #ef4444;
+    border-color: #e5484d;
     transform: translateY(-1px);
 }
 
@@ -554,8 +552,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(8px);
-    display: flex;
+display: flex;
     align-items: center;
     justify-content: center;
     z-index: 2000;
@@ -575,7 +572,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     width: 420px;
     max-width: 90vw;
     text-align: center;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 24px var(--primary-orange-glow);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
     animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -605,7 +602,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
 .modal-icon.icon-danger {
     background: rgba(239, 68, 68, 0.15);
     border-color: rgba(239, 68, 68, 0.4);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 .modal-title {
@@ -638,7 +635,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-cancel:hover {
@@ -652,13 +649,13 @@ body.in-game:not(.active) .jobcenter-wrapper {
     background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-warm));
     border: none;
     border-radius: 8px;
-    color: #0c0e12;
+    color: #0d0f13;
     font-family: var(--font-heading);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 4px 14px var(--primary-orange-glow);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: none;
 }
 
 .btn-confirm:hover {
@@ -666,7 +663,7 @@ body.in-game:not(.active) .jobcenter-wrapper {
 }
 
 .btn-confirm.confirm-danger {
-    background: #ef4444;
+    background: #e5484d;
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+    box-shadow: none;
 }

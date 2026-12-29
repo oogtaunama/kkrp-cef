@@ -10,7 +10,7 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(circle at center, rgba(11, 15, 23, 0.45) 0%, rgba(2, 6, 23, 0.85) 100%);
+    background: radial-gradient(circle at center, rgba(13, 15, 19, 0.45) 0%, rgba(2, 6, 23, 0.85) 100%);
     pointer-events: none;
     z-index: 1;
 }
@@ -56,13 +56,13 @@
     align-items: center;
     justify-content: center;
     color: #ffffff;
-    box-shadow: 0 10px 25px var(--primary-glow);
+    box-shadow: none;
     margin-bottom: 14px;
 }
 
 .brand-icon-wrapper.secondary-gradient {
     background: var(--secondary-gradient);
-    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+    box-shadow: none;
 }
 
 .brand-svg {
@@ -93,8 +93,8 @@
     letter-spacing: 1.5px;
     padding: 3px 10px;
     border-radius: var(--radius-full);
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: rgba(255, 107, 26, 0.12);
+    border: 1px solid rgba(255, 107, 26, 0.3);
     color: var(--primary-light);
     display: flex;
     align-items: center;
@@ -103,7 +103,6 @@
 
 .brand-badge span {
     font-size: 8px;
-    animation: pulseGlow 2s infinite ease-in-out;
 }
 
 .card-divider {
@@ -152,13 +151,13 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 0 14px;
-    transition: all 0.22s ease-in-out;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .input-wrapper:focus-within {
     border-color: var(--border-focus);
     background: var(--bg-input-focus);
-    box-shadow: 0 0 16px var(--primary-glow);
+    box-shadow: none;
 }
 
 /* Readonly Input State (UCP Terkunci) */
@@ -283,7 +282,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .custom-checkbox:hover input ~ .checkmark {
@@ -326,7 +325,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .gender-card:hover {
@@ -336,8 +335,8 @@
 
 .gender-card.active {
     border-color: var(--primary-light);
-    background: rgba(16, 185, 129, 0.12);
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    background: rgba(255, 107, 26, 0.12);
+    box-shadow: none;
 }
 
 .gender-icon {
@@ -358,7 +357,7 @@
 
 .gender-icon.female {
     background: rgba(236, 72, 153, 0.2);
-    color: #f472b6;
+    color: #ff8533;
 }
 
 .gender-info {
@@ -397,7 +396,7 @@
     cursor: pointer;
     outline: none;
     border: none;
-    transition: all 0.22s ease-in-out;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn:active {
@@ -408,11 +407,11 @@
     flex: 1;
     background: var(--primary-gradient);
     color: #ffffff;
-    box-shadow: 0 6px 20px var(--primary-glow);
+    box-shadow: none;
 }
 
 .btn-primary:hover {
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.55);
+    box-shadow: none;
     filter: brightness(1.08);
 }
 
@@ -420,11 +419,11 @@
     flex: 1;
     background: var(--secondary-gradient);
     color: #ffffff;
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+    box-shadow: none;
 }
 
 .btn-secondary-solid:hover {
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.55);
+    box-shadow: none;
     filter: brightness(1.08);
 }
 
@@ -518,7 +517,7 @@
     font-size: 16px;
     letter-spacing: 1px;
     color: white;
-    box-shadow: 0 4px 15px var(--primary-glow);
+    box-shadow: none;
 }
 
 .nav-titles h2 {
@@ -572,16 +571,14 @@
 
 .char-card {
     background: var(--bg-glass-card);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-subtle);
+border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
-    transition: all 0.25s ease-in-out;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     position: relative;
     overflow: hidden;
 }
@@ -595,7 +592,7 @@
 .char-card.active {
     border-color: var(--primary-light);
     background: rgba(22, 32, 54, 0.88);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px var(--primary-glow);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .char-card.active::before {
@@ -616,13 +613,13 @@
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(15, 23, 42, 0.8) 100%);
+    background: radial-gradient(circle, rgba(255, 107, 26, 0.25) 0%, rgba(18, 21, 27, 0.8) 100%);
     border: 2px solid var(--primary-light);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 16px;
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+    box-shadow: none;
 }
 
 .char-avatar-img {
@@ -643,7 +640,7 @@
     font-size: 11px;
     font-weight: 600;
     color: var(--primary-light);
-    background: rgba(45, 212, 191, 0.12);
+    background: rgba(255, 173, 90, 0.12);
     padding: 2px 8px;
     border-radius: var(--radius-sm);
     margin-bottom: 16px;
@@ -674,13 +671,13 @@
 }
 
 .stat-value.money {
-    color: #34d399;
+    color: #ffad5a;
 }
 
 /* Empty Character Slot */
 .char-card-empty {
     border: 2px dashed rgba(255, 255, 255, 0.12);
-    background: rgba(15, 23, 42, 0.35);
+    background: rgba(18, 21, 27, 0.35);
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -689,7 +686,7 @@
 
 .char-card-empty:hover {
     border-color: var(--primary-light);
-    background: rgba(16, 185, 129, 0.05);
+    background: rgba(255, 107, 26, 0.05);
 }
 
 .empty-slot-icon {
@@ -703,7 +700,7 @@
     font-size: 26px;
     color: var(--text-muted);
     margin-bottom: 12px;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .char-card-empty:hover .empty-slot-icon {
@@ -744,7 +741,7 @@
     height: 10px;
     border-radius: 50%;
     background: var(--primary);
-    box-shadow: 0 0 10px var(--primary);
+    box-shadow: none;
 }
 
 .summary-sub {
@@ -783,8 +780,7 @@
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(8px);
-    z-index: 100;
+z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -852,8 +848,7 @@
     padding: 12px 18px;
     border-radius: var(--radius-md);
     background: var(--bg-glass-card);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border-subtle);
+border: 1px solid var(--border-subtle);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     font-size: 12.5px;
     font-weight: 500;
@@ -874,11 +869,11 @@
 .toast.toast-success {
     border-color: var(--success-border);
     background: var(--success-bg);
-    color: #6ee7b7;
+    color: #ffd2a6;
 }
 
 .toast.toast-info {
-    border-color: var(--primary-light);
-    background: rgba(6, 182, 212, 0.15);
-    color: #67e8f9;
+    border-color: rgba(255, 133, 51, 0.4);
+    background: rgba(255, 107, 26, 0.14);
+    color: #ffd2a6;
 }

@@ -1,16 +1,16 @@
 /**
  * KKRP Police ALPR Radar - FiveM NoPixel Orange Glassmorphism
- * Palet Warna: Oranye Muda (#ff9e44) & Oranye Hangat (#ff7a18)
+ * Palet Warna: Oranye Muda (#ffad5a) & Oranye Hangat (#ff6b1a)
  */
 
 :root {
-    --primary-orange: #ff9e44;
-    --primary-orange-warm: #ff7a18;
+    --primary-orange: #ffad5a;
+    --primary-orange-warm: #ff6b1a;
     --primary-orange-glow: rgba(255, 122, 24, 0.4);
     --primary-orange-subtle: rgba(255, 158, 68, 0.12);
     --primary-orange-border: rgba(255, 158, 68, 0.35);
 
-    --bg-dark-base: rgba(12, 14, 18, 0.96);
+    --bg-dark-base: rgba(14, 16, 20, 0.96);
     --bg-card: rgba(22, 26, 35, 0.75);
     --border-glass: rgba(255, 255, 255, 0.08);
 
@@ -19,7 +19,7 @@
     --text-muted: #64748b;
 
     --status-success: #10b981;
-    --status-danger: #ef4444;
+    --status-danger: #e5484d;
 
     --font-heading: 'Chakra Petch', sans-serif;
     --font-mono: 'Share Tech Mono', monospace;
@@ -73,7 +73,7 @@ body.active .alpr-container {
     background: var(--bg-dark-base);
     border: 1px solid var(--border-glass);
     border-radius: 14px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
     overflow: hidden;
     position: relative;
     display: flex;
@@ -87,7 +87,7 @@ body.active .alpr-container {
     right: 10%;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--primary-orange), var(--primary-orange-warm), transparent);
-    box-shadow: 0 0 16px var(--primary-orange);
+    box-shadow: none;
 }
 
 /* Header */
@@ -120,15 +120,15 @@ body.active .alpr-container {
     gap: 8px;
     font-family: var(--font-mono);
     font-size: 11px;
-    color: #22c55e;
+    color: #34c77b;
 }
 
 .radar-status-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 6px #22c55e;
+    background: #34c77b;
+    box-shadow: none;
 }
 
 .btn-radar-power {
@@ -137,13 +137,13 @@ body.active .alpr-container {
     border-radius: 4px;
     background: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #ef4444;
+    color: #e5484d;
     font-size: 10px;
     cursor: pointer;
 }
 
 .btn-radar-power:hover {
-    background: #ef4444;
+    background: #e5484d;
     color: #fff;
 }
 
@@ -178,11 +178,11 @@ body.active .alpr-container {
 }
 
 .antenna-state {
-    color: #22c55e;
+    color: #34c77b;
 }
 
 .alert-state {
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* Speed Display */
@@ -202,7 +202,7 @@ body.active .alpr-container {
     font-size: 32px;
     font-weight: 700;
     color: var(--primary-orange);
-    text-shadow: 0 0 12px var(--primary-orange-glow);
+    text-shadow: none;
 }
 
 .speed-unit {
@@ -213,8 +213,8 @@ body.active .alpr-container {
 }
 
 .alert-speed .speed-val {
-    color: #ef4444;
-    text-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    color: #e5484d;
+    text-shadow: none;
 }
 
 /* Plate Scanner Box */
@@ -272,8 +272,8 @@ body.active .alpr-container {
     color: #fff;
 }
 
-.val-green { color: #22c55e !important; }
-.val-red { color: #ef4444 !important; }
+.val-green { color: #34c77b !important; }
+.val-red { color: #e5484d !important; }
 
 .pulse-text {
     animation: textPulse 1s infinite alternate;
@@ -296,7 +296,7 @@ body.active .alpr-container {
     font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-lock:hover {
@@ -307,8 +307,8 @@ body.active .alpr-container {
 
 .btn-locked {
     background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    color: #ef4444;
+    border-color: #e5484d;
+    color: #e5484d;
 }
 
 /* Radar Footer */
@@ -331,7 +331,7 @@ body.active .alpr-container {
     background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-warm));
     border: none;
     border-radius: 4px;
-    color: #0c0e12;
+    color: #0d0f13;
     font-family: var(--font-heading);
     font-size: 10.5px;
     font-weight: 700;

@@ -4,8 +4,8 @@
    ========================================================================== */
 
 :root {
-    --orange-primary: #FF7A18;
-    --orange-hover: #FF9436;
+    --orange-primary: #ff6b1a;
+    --orange-hover: #ff8533;
     --orange-glow: rgba(255, 122, 24, 0.35);
     --bg-dark: rgba(18, 20, 26, 0.94);
     --bg-card: rgba(22, 24, 32, 0.92);
@@ -51,7 +51,7 @@ body.garage-body.active {
     background: var(--bg-dark);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 122, 24, 0.12);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -121,12 +121,12 @@ body.garage-body.active {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-close:hover {
     background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* ==========================================================================
@@ -161,7 +161,7 @@ body.garage-body.active {
     border-radius: 8px;
     padding: 10px 14px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     border-left: 3px solid transparent;
 }
 
@@ -170,7 +170,7 @@ body.garage-body.active {
     border-color: rgba(255, 122, 24, 0.4);
     border-left: 3px solid var(--orange-primary);
     transform: translateX(3px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 10px var(--orange-glow);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
 .vehicle-card:active {
@@ -258,7 +258,7 @@ body.garage-body.active {
     font-weight: 600;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     opacity: 0;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     pointer-events: none;
     z-index: 10000;
 }

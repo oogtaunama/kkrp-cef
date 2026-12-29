@@ -1,20 +1,29 @@
 /* ==========================================================================
    CHARACTER SELECTION & CREATION STYLESHEET
-   Kota Kecilku Roleplay
-   Tema Warna: Oranye / Oranye Muda (#f97316, #fb923c, #ea580c)
+   Kota Kecilku Roleplay — NoPixel 4.0 Matte Carbon × Orange & Light Orange
+   Ultra-Lightweight: Zero backdrop-filter, zero drop-shadow, zero neon
    ========================================================================== */
 
 :root {
-    --primary-orange: #f97316;
-    --light-orange: #fb923c;
-    --dark-orange: #ea580c;
-    --glow-orange: rgba(249, 115, 22, 0.5);
-    --glow-light-orange: rgba(251, 146, 60, 0.4);
+    --primary-orange: #ff6b1a;
+    --mid-orange: #ff8533;
+    --light-orange: #ffad5a;
+    --pale-orange: #ffd2a6;
+    --dark-orange: #d9520b;
 
-    --bg-dark-glass: rgba(10, 15, 26, 0.88);
-    --bg-card-glass: rgba(15, 23, 42, 0.85);
-    --border-glass: rgba(255, 255, 255, 0.1);
-    --border-orange: rgba(249, 115, 22, 0.4);
+    --bg-dark-glass: rgba(14, 16, 20, 0.95);
+    --bg-card-glass: rgba(20, 23, 29, 0.94);
+    --bg-card-hover: rgba(28, 32, 41, 0.97);
+    --bg-inset: #0d0f13;
+
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-orange: rgba(255, 133, 51, 0.42);
+    --text-main: #f4f5f7;
+    --text-muted: #9da4b0;
+    --text-dim: #626975;
+    --success: #34c77b;
+    --danger: #e5484d;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -22,24 +31,24 @@
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-user-select: none;
 }
 
 body {
-    background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: transparent !important;
+    font-family: var(--np-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
     overflow: hidden;
     width: 100vw;
     height: 100vh;
-    color: #f8fafc;
+    color: var(--text-main);
 }
 
 .viewport-backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100vw;
     height: 100vh;
-    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.45) 0%, rgba(2, 6, 23, 0.88) 100%);
+    background: radial-gradient(circle at center, rgba(10, 12, 16, 0.25) 0%, rgba(5, 7, 10, 0.72) 100%);
     pointer-events: none;
     z-index: 1;
 }
@@ -55,25 +64,25 @@ body {
 }
 
 /* ==========================================================================
-   VIEW 1: CHARACTER SELECTOR (NoPixel FiveM Style)
+   VIEW 1: CHARACTER SELECTOR
    ========================================================================== */
 .selector-view {
     position: absolute;
-    bottom: 40px;
+    bottom: 36px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 90%;
-    max-width: 980px;
-    animation: slideUpSelector 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 92%;
+    max-width: 960px;
+    animation: slideUpSelector 0.24s var(--ease);
 }
 
 @keyframes slideUpSelector {
     from {
         opacity: 0;
-        transform: translate(-50%, 30px);
+        transform: translate(-50%, 16px);
     }
     to {
         opacity: 1;
@@ -83,44 +92,43 @@ body {
 
 .selector-header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     width: 100%;
 }
 
 .selector-title {
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 800;
-    letter-spacing: 2px;
-    color: var(--light-orange);
-    text-shadow: 0 0 15px var(--glow-orange);
-    margin-bottom: 4px;
+    letter-spacing: 1.6px;
+    color: var(--text-main);
+    text-transform: uppercase;
+    margin-bottom: 3px;
 }
 
 .selector-subtitle {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: var(--light-orange);
+    text-transform: uppercase;
 }
 
 .server-brand {
-    color: #ffffff;
+    color: var(--primary-orange);
     font-weight: 800;
 }
 
 .header-divider {
     width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--primary-orange), transparent);
-    box-shadow: 0 0 10px var(--glow-orange);
-    margin-top: 14px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 26, 0.7), transparent);
+    margin-top: 12px;
 }
 
-/* Kartu Karakter Horizontal Grid */
 .cards-grid {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 14px;
     width: 100%;
 }
 
@@ -128,63 +136,65 @@ body {
     flex: 1;
     max-width: 300px;
     background: var(--bg-card-glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border-glass);
-    border-radius: 16px;
-    padding: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 180px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    min-height: 168px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     position: relative;
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.16s var(--ease);
 }
 
 .char-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary-orange);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow-orange);
+    transform: translateY(-2px);
+    background: var(--bg-card-hover);
+    border-color: var(--border-orange);
+    border-top-color: var(--primary-orange);
 }
 
 .char-card.selected-card {
-    transform: translateY(-4px);
-    border-color: #ff9e44;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 122, 24, 0.55);
+    transform: translateY(-2px);
+    background: var(--bg-card-hover);
+    border-color: var(--light-orange);
+    border-top: 2px solid var(--primary-orange);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56);
 }
 
-/* Pola Motif Bintang/Silang "+" untuk Slot Kosong (Sesuai Referensi) */
 .char-card.empty-card {
     border-style: dashed;
-    border-color: rgba(255, 255, 255, 0.2);
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 10%, transparent 10%) 0 0 / 18px 18px, var(--bg-card-glass);
+    border-color: rgba(255, 255, 255, 0.15);
+    border-top-style: dashed;
+    background: rgba(14, 16, 20, 0.86);
 }
 
 .char-card.empty-card:hover {
     border-color: var(--light-orange);
-    background-color: rgba(20, 28, 48, 0.9);
+    background: rgba(22, 25, 32, 0.94);
 }
 
 .card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .pattern-plus-wrap {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    opacity: 0.35;
+    gap: 5px;
+    opacity: 0.28;
 }
 
 .pattern-plus {
-    font-size: 18px;
+    font-size: 16px;
     color: var(--light-orange);
-    font-weight: bold;
+    font-weight: 700;
     line-height: 1;
 }
 
@@ -194,48 +204,46 @@ body {
 }
 
 .card-title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 1px;
+    color: var(--text-main);
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    word-break: break-all;
+    word-break: break-word;
 }
 
 .card-subtitle {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--light-orange);
-    margin-top: 4px;
-    font-weight: 500;
+    margin-top: 3px;
+    font-weight: 600;
 }
 
 .card-emblem {
     color: var(--light-orange);
-    filter: drop-shadow(0 0 8px var(--glow-orange));
 }
 
 .card-actions {
     display: flex;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 14px;
 }
 
 /* ==========================================================================
-   VIEW 2: CREATE IDENTITY (FiveM Style Modal)
+   VIEW 2: CREATE IDENTITY
    ========================================================================== */
 .create-view {
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: fadeInModal 0.35s ease;
+    animation: fadeInModal 0.2s var(--ease);
 }
 
 @keyframes fadeInModal {
     from {
         opacity: 0;
-        transform: scale(0.96);
+        transform: scale(0.97);
     }
     to {
         opacity: 1;
@@ -244,210 +252,207 @@ body {
 }
 
 .create-card {
-    width: 480px;
-    padding: 34px 32px;
+    width: 460px;
+    padding: 28px 28px 24px;
     background: var(--bg-dark-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-orange);
-    border-radius: 20px;
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 30px var(--glow-orange);
+    border: 1px solid var(--border-glass);
+    border-top: 2px solid var(--primary-orange);
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .create-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .create-title {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    color: #ffffff;
+    letter-spacing: 1.2px;
+    color: var(--text-main);
+    text-transform: uppercase;
 }
 
 .create-subtitle {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2.2px;
     color: var(--light-orange);
     margin-top: 4px;
+    text-transform: uppercase;
 }
 
 .create-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 .form-row {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .input-group {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
 }
 
 .input-group label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .form-input {
     width: 100%;
-    height: 44px;
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    padding: 0 14px;
-    color: #ffffff;
-    font-size: 13.5px;
+    height: 40px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-glass);
+    border-radius: 5px;
+    padding: 0 12px;
+    color: var(--text-main);
+    font-size: 13px;
     outline: none;
-    transition: all 0.25s ease;
+    transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
 }
 
 .form-input:focus {
-    border-color: var(--primary-orange);
-    box-shadow: 0 0 12px var(--glow-orange);
-    background: rgba(15, 23, 42, 0.95);
+    border-color: var(--mid-orange);
+    background: #14171e;
 }
 
-/* Gender Pills Toggle */
 .gender-section {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 4px;
+    gap: 6px;
+    margin-top: 2px;
 }
 
 .gender-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .gender-pills {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .gender-btn {
     flex: 1;
-    height: 42px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(15, 23, 42, 0.6);
-    color: #94a3b8;
-    font-size: 13px;
-    font-weight: 600;
+    height: 38px;
+    border-radius: 5px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-inset);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: all 0.25s ease;
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 
 .gender-btn:hover {
-    border-color: var(--light-orange);
-    color: #ffffff;
+    border-color: var(--border-orange);
+    color: var(--text-main);
 }
 
 .gender-btn.active {
-    background: linear-gradient(135deg, rgba(234, 88, 12, 0.25) 0%, rgba(249, 115, 22, 0.45) 100%);
+    background: rgba(255, 107, 26, 0.18);
     border-color: var(--primary-orange);
-    color: #ffffff;
-    box-shadow: 0 0 12px var(--glow-orange);
+    color: var(--pale-orange);
 }
 
 .gender-icon {
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .create-actions {
     display: flex;
-    gap: 12px;
-    margin-top: 10px;
+    gap: 10px;
+    margin-top: 8px;
 }
 
 /* ==========================================================================
    BUTTONS & CONTROLS
    ========================================================================== */
 .btn {
-    height: 44px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 700;
+    height: 38px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
     cursor: pointer;
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.25s ease;
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
 }
 
 .btn-primary {
     flex: 2;
-    background: linear-gradient(135deg, var(--dark-orange) 0%, var(--primary-orange) 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 15px var(--glow-orange);
+    background: var(--primary-orange);
+    color: #0d0f13;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--light-orange) 100%);
-    box-shadow: 0 6px 20px var(--glow-orange);
-    transform: translateY(-1px);
+    background: var(--mid-orange);
 }
 
 .btn-outline {
     flex: 1;
     background: rgba(255, 255, 255, 0.05);
-    color: #cbd5e1;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-muted);
+    border: 1px solid var(--border-glass);
 }
 
 .btn-outline:hover {
     background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border-color: var(--light-orange);
+    color: var(--text-main);
+    border-color: var(--border-orange);
 }
 
 .btn-danger-outline {
     flex: 1;
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(229, 72, 77, 0.12);
     color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    border: 1px solid rgba(229, 72, 77, 0.35);
 }
 
 .btn-danger-outline:hover {
-    background: rgba(239, 68, 68, 0.25);
+    background: var(--danger);
     color: #ffffff;
-    border-color: #ef4444;
+    border-color: var(--danger);
 }
 
 .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
-    transform: none !important;
 }
 
-/* Spinner saat Loading */
 .btn-spinner {
     display: none;
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #ffffff;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(13, 15, 19, 0.3);
+    border-top-color: #0d0f13;
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: spin 0.7s linear infinite;
 }
 
 .btn.loading .btn-text {
@@ -465,44 +470,42 @@ body {
 /* Toast Notification */
 .toast-container {
     position: fixed;
-    top: 24px;
-    right: 24px;
+    top: 20px;
+    right: 20px;
     z-index: 100;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .toast {
-    padding: 12px 18px;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border-orange);
-    color: #f8fafc;
-    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(14, 16, 20, 0.96);
+    border: 1px solid var(--border-glass);
+    border-left: 3px solid var(--primary-orange);
+    color: var(--text-main);
+    font-size: 12.5px;
     font-weight: 500;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px var(--glow-orange);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
-    gap: 10px;
-    animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 9px;
+    animation: fadeInSlide 0.18s var(--ease);
 }
 
 .toast.toast-error {
-    border-color: #ef4444;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(239, 68, 68, 0.4);
+    border-left-color: var(--danger);
 }
 
 .toast.toast-success {
-    border-color: #10b981;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(16, 185, 129, 0.4);
+    border-left-color: var(--success);
 }
 
 @keyframes fadeInSlide {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-6px);
     }
     to {
         opacity: 1;

@@ -652,12 +652,12 @@
                 appTarget = 'phone';
             } else if (appTarget === 'contacts' || (title && title.toLowerCase().includes('kontak'))) {
                 appName = 'Kontak';
-                iconBg = '#6366f1';
+                iconBg = '#ff6b1a';
                 iconCode = PhoneSvg.contacts;
                 appTarget = 'contacts';
             } else if (appTarget === 'bank' || (title && title.toLowerCase().includes('bank'))) {
                 appName = 'Fleeca Bank';
-                iconBg = '#10b981';
+                iconBg = '#34c77b';
                 iconCode = PhoneSvg.bank;
                 appTarget = 'bank';
             }
@@ -1072,7 +1072,7 @@
                 if (msg.isLocation) {
                     bubble.classList.add('location-bubble');
                     bubble.innerHTML = `
-                        <span style="color: #38bdf8; display: flex; align-items: center;">${PhoneSvg.location}</span>
+                        <span style="color: #ffad5a; display: flex; align-items: center;">${PhoneSvg.location}</span>
                         <div>
                             <strong>Titik Lokasi GPS</strong>
                             <div style="font-size: 11px; opacity: 0.85;">Klik untuk menandai di radar</div>

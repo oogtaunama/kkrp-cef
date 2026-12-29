@@ -1,47 +1,35 @@
 /* ==========================================================================
    OXTARGET CEF SYSTEM - KOTA KECILKU ROLEPLAY (open.mp)
-   Theme: FiveM / NoPixel 4.0 Inspired (Orange & Light Orange Cyber Aesthetic)
+   NoPixel 4.0 Matte Carbon × Signature Orange (#FF6B1A) & Light Orange (#FFAD5A)
+   Ultra-Lightweight: Zero backdrop-filter, zero neon glow, zero drop-shadow
    ========================================================================== */
 
 :root {
-    /* OxTarget Orange & Light Orange Theme Palette */
-    --ox-orange-glow: rgba(255, 152, 0, 0.65);
-    --ox-orange-soft-glow: rgba(255, 183, 77, 0.25);
-    --ox-orange-primary: #ff9800;
-    --ox-orange-light: #ffa726;
-    --ox-orange-lighter: #ffb74d;
-    --ox-orange-amber: #f59e0b;
-    --ox-orange-deep: #ff6d00;
-    --ox-orange-gradient: linear-gradient(135deg, #ff9800 0%, #ff6d00 100%);
-    --ox-orange-gradient-soft: linear-gradient(135deg, rgba(255, 152, 0, 0.25) 0%, rgba(255, 183, 77, 0.12) 100%);
-    --ox-orange-hover-gradient: linear-gradient(90deg, rgba(255, 152, 0, 0.32) 0%, rgba(255, 183, 77, 0.12) 100%);
+    --ox-orange-primary: #ff6b1a;
+    --ox-orange-mid: #ff8533;
+    --ox-orange-light: #ffad5a;
+    --ox-orange-lighter: #ffd2a6;
+    --ox-orange-deep: #d9520b;
+    --ox-orange-tint: rgba(255, 107, 26, 0.14);
 
-    /* Backgrounds & Glassmorphism */
-    --ox-bg-card: rgba(13, 17, 24, 0.90);
-    --ox-bg-card-hover: rgba(20, 27, 38, 0.96);
-    --ox-bg-btn: rgba(18, 24, 34, 0.75);
-    --ox-bg-btn-hover: rgba(28, 36, 52, 0.88);
-    --ox-bg-badge: rgba(255, 152, 0, 0.14);
+    --ox-bg-card: rgba(14, 16, 20, 0.95);
+    --ox-bg-btn: rgba(22, 25, 32, 0.94);
+    --ox-bg-btn-hover: rgba(31, 35, 44, 0.98);
+    --ox-bg-badge: rgba(255, 107, 26, 0.14);
 
-    /* Borders */
-    --ox-border: rgba(255, 152, 0, 0.28);
-    --ox-border-light: rgba(255, 183, 77, 0.6);
+    --ox-border: rgba(255, 133, 51, 0.35);
+    --ox-border-light: rgba(255, 173, 90, 0.65);
     --ox-border-subtle: rgba(255, 255, 255, 0.08);
 
-    /* Text */
-    --ox-text-main: #f8fafc;
-    --ox-text-muted: #94a3b8;
-    --ox-text-dark: #64748b;
+    --ox-text-main: #f4f5f7;
+    --ox-text-muted: #9da4b0;
+    --ox-text-dark: #626975;
 
-    /* Fonts */
-    --font-heading: 'Chakra Petch', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'Rajdhani', monospace, sans-serif;
+    --font-heading: var(--np-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    --font-body: var(--np-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    --font-mono: var(--np-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
 }
 
-/* ==========================================================================
-   RESET & FULL VIEWPORT WRAPPER
-   ========================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -54,7 +42,7 @@ html, body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    background: transparent !important; /* CRITICAL: Tembus pandang ke dunia 3D game */
+    background: transparent !important;
     color: var(--ox-text-main);
     font-family: var(--font-body);
 }
@@ -63,27 +51,25 @@ html, body {
     position: relative;
     width: 100vw;
     height: 100vh;
-    pointer-events: none; /* Mouse hanya aktif saat berinteraksi dengan card */
+    pointer-events: none;
 }
 
-/* Helper Class */
 .hidden {
     display: none !important;
     opacity: 0 !important;
     pointer-events: none !important;
 }
 
-
 /* ==========================================================================
-   1. RETICLE / THIRD-EYE (CENTER SCREEN TARGETING)
+   1. RETICLE / THIRD-EYE (CENTER SCREEN)
    ========================================================================== */
 .reticle-wrapper {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,101 +79,69 @@ html, body {
 
 .reticle-core {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Idle State Dot */
 .reticle-idle-dot {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 18px var(--ox-orange-primary);
-    transition: all 0.25s ease;
-    animation: idleBreathe 2s infinite ease-in-out;
+    background: #f4f5f7;
+    border: 1.5px solid var(--ox-orange-primary);
+    transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-@keyframes idleBreathe {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.85;
-    }
-    50% {
-        transform: scale(1.35);
-        opacity: 1;
-        box-shadow: 0 0 14px rgba(255, 255, 255, 1), 0 0 24px var(--ox-orange-light);
-    }
-}
-
-/* Active Glowing Eye Icon */
 .reticle-eye-icon {
     position: absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    color: var(--ox-orange-lighter);
+    font-size: 16px;
+    color: var(--ox-orange-light);
     opacity: 0;
-    transform: scale(0.4) rotate(-20deg);
-    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    text-shadow: 0 0 12px var(--ox-orange-light), 0 0 24px var(--ox-orange-deep);
+    transform: scale(0.7);
+    transition: opacity 0.16s cubic-bezier(0.2, 0, 0, 1), transform 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Outer Tech Rings */
 .reticle-outer-ring {
     position: absolute;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    border: 2px dashed rgba(255, 183, 77, 0.35);
-    transition: all 0.3s ease;
-    animation: ringSpin 12s linear infinite;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transition: width 0.16s cubic-bezier(0.2, 0, 0, 1), height 0.16s cubic-bezier(0.2, 0, 0, 1), border-color 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .reticle-pulse-ring {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid transparent;
-    opacity: 0;
-    pointer-events: none;
+    display: none;
 }
 
-@keyframes ringSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* Subtle Crosshair Axis Guides */
 .crosshair-axis {
     position: absolute;
-    background: rgba(255, 183, 77, 0.2);
+    background: rgba(255, 173, 90, 0.28);
     pointer-events: none;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s ease;
 }
 
 .axis-horizontal {
-    width: 24px;
+    width: 18px;
     height: 1px;
 }
 
 .axis-vertical {
     width: 1px;
-    height: 24px;
+    height: 18px;
 }
 
-/* ==========================================================================
-   ACTIVE RETICLE STATE (WHEN TARGET DETECTED / LOCKED)
-   ========================================================================== */
+/* Active Locked Target State */
 .reticle-wrapper.target-active .reticle-core {
-    transform: scale(1.15);
+    transform: scale(1.06);
 }
 
 .reticle-wrapper.target-active .reticle-idle-dot {
@@ -197,230 +151,181 @@ html, body {
 
 .reticle-wrapper.target-active .reticle-eye-icon {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
 }
 
 .reticle-wrapper.target-active .reticle-outer-ring {
-    width: 46px;
-    height: 46px;
-    border: 2px solid var(--ox-orange-light);
-    box-shadow: 0 0 16px var(--ox-orange-glow), inset 0 0 12px var(--ox-orange-soft-glow);
-    animation: ringSpin 4s linear infinite;
-}
-
-.reticle-wrapper.target-active .reticle-pulse-ring {
-    animation: radarPulse 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-}
-
-@keyframes radarPulse {
-    0% {
-        width: 36px;
-        height: 36px;
-        border: 2px solid var(--ox-orange-lighter);
-        opacity: 0.9;
-        transform: scale(1);
-    }
-    100% {
-        width: 76px;
-        height: 76px;
-        border: 1px solid var(--ox-orange-primary);
-        opacity: 0;
-        transform: scale(1.4);
-    }
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--ox-orange-primary);
+    background: rgba(14, 16, 20, 0.65);
 }
 
 .reticle-wrapper.target-active .crosshair-axis {
-    background: rgba(255, 183, 77, 0.5);
-    box-shadow: 0 0 8px var(--ox-orange-glow);
+    background: rgba(255, 173, 90, 0.6);
 }
 
-
 /* ==========================================================================
-   2. INTERACTION CONTEXT MENU CARD (FLOATING ADJACENT TO RETICLE)
+   2. CONTEXT MENU CARD (FLOATING ADJACENT TO RETICLE)
    ========================================================================== */
 .target-card {
     position: absolute;
     top: 50%;
-    left: calc(50% + 56px); /* Mengapung rapi tepat di sebelah kanan reticle */
-    transform: translateY(-50%) scale(1);
-    width: 320px;
+    left: calc(50% + 48px);
+    transform: translateY(-50%);
+    width: 292px;
     background: var(--ox-bg-card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--ox-border);
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 152, 0, 0.18);
-    pointer-events: auto; /* Memungkinkan klik mouse & interaksi */
+    border: 1px solid var(--ox-border-subtle);
+    border-top: 2px solid var(--ox-orange-primary);
+    border-radius: 8px;
+    padding: 13px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    pointer-events: auto;
     z-index: 20;
-    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2);
-    animation: cardSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cardSlideIn 0.16s cubic-bezier(0.2, 0, 0, 1) forwards;
 }
 
 @keyframes cardSlideIn {
     from {
         opacity: 0;
-        transform: translateY(-50%) translateX(-15px) scale(0.96);
+        transform: translateY(-50%) translateX(-8px);
     }
     to {
         opacity: 1;
-        transform: translateY(-50%) translateX(0) scale(1);
+        transform: translateY(-50%) translateX(0);
     }
 }
 
-/* Connecting Notch towards Reticle */
 .card-connector {
     position: absolute;
     top: 50%;
-    left: -8px;
+    left: -6px;
     transform: translateY(-50%) rotate(45deg);
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     background: var(--ox-bg-card);
-    border-left: 1px solid var(--ox-border);
-    border-bottom: 1px solid var(--ox-border);
+    border-left: 1px solid var(--ox-border-subtle);
+    border-bottom: 1px solid var(--ox-border-subtle);
 }
 
-/* Header */
 .card-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding-bottom: 12px;
-    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 9px;
+    margin-bottom: 9px;
 }
 
 .target-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .target-category-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
+    gap: 5px;
+    padding: 2px 7px;
     background: var(--ox-bg-badge);
     border: 1px solid var(--ox-border);
-    border-radius: 6px;
-    font-family: var(--font-heading);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
     color: var(--ox-orange-light);
     text-transform: uppercase;
-    box-shadow: 0 0 10px rgba(255, 152, 0, 0.15);
 }
 
 .target-distance-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--ox-text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .target-title {
-    font-family: var(--font-heading);
-    font-size: 17px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--ox-text-main);
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* Options List */
 .card-options-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-height: 380px;
+    gap: 5px;
+    max-height: 340px;
     overflow-y: auto;
     padding-right: 2px;
 }
 
-/* Individual Option Button */
 .target-option-btn {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
+    gap: 10px;
+    padding: 8px 10px;
     background: var(--ox-bg-btn);
     border: 1px solid var(--ox-border-subtle);
-    border-radius: 10px;
+    border-radius: 5px;
     cursor: pointer;
     text-align: left;
     color: var(--ox-text-main);
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: background-color 0.14s cubic-bezier(0.2, 0, 0, 1), border-color 0.14s cubic-bezier(0.2, 0, 0, 1), transform 0.14s cubic-bezier(0.2, 0, 0, 1);
     overflow: hidden;
-    animation: optionItemFade 0.25s ease-out forwards;
 }
 
-@keyframes optionItemFade {
-    from {
-        opacity: 0;
-        transform: translateX(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Glowing Left Accent Strip */
 .target-option-btn::before {
     content: '';
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 3px;
-    background: var(--ox-orange-gradient);
+    width: 2.5px;
+    background: var(--ox-orange-primary);
     opacity: 0;
-    transition: opacity 0.2s ease, width 0.2s ease;
+    transition: opacity 0.14s ease;
 }
 
-/* Option Icon Box */
 .option-icon-box {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--ox-orange-gradient-soft);
-    border: 1px solid var(--ox-border);
-    border-radius: 8px;
-    font-size: 15px;
-    color: var(--ox-orange-lighter);
-    transition: all 0.2s ease;
+    background: var(--ox-orange-tint);
+    border: 1px solid rgba(255, 133, 51, 0.25);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--ox-orange-light);
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-/* Option Content */
 .option-content {
     flex: 1;
     min-width: 0;
 }
 
 .option-label {
-    font-family: var(--font-heading);
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--ox-text-main);
-    line-height: 1.25;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: color 0.2s ease;
 }
 
 .option-desc {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--ox-text-muted);
     line-height: 1.2;
     margin-top: 2px;
@@ -429,169 +334,137 @@ html, body {
     text-overflow: ellipsis;
 }
 
-/* Key Shortcut Badge */
 .target-key-badge {
     flex-shrink: 0;
-    padding: 3px 7px;
-    background: rgba(255, 152, 0, 0.12);
-    border: 1px solid rgba(255, 152, 0, 0.35);
-    border-radius: 6px;
+    padding: 2px 6px;
+    background: rgba(255, 107, 26, 0.12);
+    border: 1px solid rgba(255, 133, 51, 0.35);
+    border-radius: 4px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--ox-orange-light);
-    letter-spacing: 0.5px;
-    transition: all 0.2s ease;
+    letter-spacing: 0.4px;
 }
 
-/* Option Hover & Focus State */
 .target-option-btn:hover,
 .target-option-btn.selected {
-    transform: translateX(6px);
-    background: var(--ox-orange-hover-gradient);
-    border-color: var(--ox-orange-light);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 152, 0, 0.25);
+    transform: translateX(3px);
+    background: var(--ox-bg-btn-hover);
+    border-color: var(--ox-border);
 }
 
 .target-option-btn:hover::before,
 .target-option-btn.selected::before {
     opacity: 1;
-    width: 4px;
 }
 
 .target-option-btn:hover .option-icon-box,
 .target-option-btn.selected .option-icon-box {
-    background: var(--ox-orange-gradient);
-    color: #ffffff;
-    border-color: var(--ox-orange-lighter);
-    box-shadow: 0 0 12px var(--ox-orange-glow);
-    transform: scale(1.08);
-}
-
-.target-option-btn:hover .option-label,
-.target-option-btn.selected .option-label {
-    color: #ffffff;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    background: var(--ox-orange-primary);
+    color: #0d0f13;
+    border-color: var(--ox-orange-primary);
 }
 
 .target-option-btn:hover .target-key-badge,
 .target-option-btn.selected .target-key-badge {
-    background: var(--ox-orange-light);
-    color: #0b0f17;
-    border-color: var(--ox-orange-lighter);
-    box-shadow: 0 0 8px var(--ox-orange-glow);
+    background: var(--ox-orange-primary);
+    color: #0d0f13;
+    border-color: var(--ox-orange-primary);
 }
 
-/* Click Action Ripple Effect */
 .target-option-btn:active {
-    transform: scale(0.97) translateX(4px);
+    transform: scale(0.99) translateX(2px);
 }
 
-/* Footer Hints */
 .card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .hint-pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--ox-text-muted);
 }
 
 .hint-pill .kbd {
     display: inline-block;
     padding: 1px 5px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 3px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     color: var(--ox-orange-light);
 }
-
 
 /* ==========================================================================
    3. TOP TARGET STATUS BANNER
    ========================================================================== */
 .target-status-bar {
     position: absolute;
-    top: 24px;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 6px 16px;
-    background: rgba(13, 17, 24, 0.85);
-    backdrop-filter: blur(12px);
+    gap: 9px;
+    padding: 6px 14px;
+    background: rgba(14, 16, 20, 0.94);
     border: 1px solid var(--ox-border);
-    border-radius: 9999px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 152, 0, 0.15);
+    border-radius: 5px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     pointer-events: none;
     z-index: 15;
-    animation: fadeInDown 0.3s ease;
+    animation: fadeInDown 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
 @keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translate(-50%, -15px);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
+    from { opacity: 0; transform: translate(-50%, -8px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 .status-indicator {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--ox-orange-light);
-    box-shadow: 0 0 10px var(--ox-orange-glow);
+    background: var(--ox-orange-primary);
 }
 
 .live-pulse {
-    animation: livePulseAnim 1.5s infinite;
+    animation: livePulseAnim 1.4s infinite ease-in-out;
 }
 
 @keyframes livePulseAnim {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.4);
-        opacity: 0.6;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
 }
 
 .status-text {
-    font-family: var(--font-heading);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
     color: var(--ox-orange-light);
+    text-transform: uppercase;
 }
 
 .status-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--ox-text-muted);
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 9px;
 }
 
-
 /* ==========================================================================
-   4. STANDALONE DEV PREVIEW TOOLBAR (BROWSER PREVIEW ONLY)
+   4. STANDALONE DEV PREVIEW TOOLBAR
    ========================================================================== */
 .dev-toolbar {
     position: absolute;
@@ -600,54 +473,50 @@ html, body {
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background: rgba(15, 23, 42, 0.95);
-    border: 1px solid var(--ox-border);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    gap: 7px;
+    padding: 8px 12px;
+    background: rgba(14, 16, 20, 0.95);
+    border: 1px solid var(--ox-border-subtle);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     pointer-events: auto;
     z-index: 999;
 }
 
 .dev-title {
-    font-family: var(--font-heading);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    color: var(--ox-orange-lighter);
+    color: var(--ox-orange-light);
     margin-right: 4px;
 }
 
 .dev-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background: rgba(255, 152, 0, 0.12);
-    border: 1px solid rgba(255, 152, 0, 0.35);
-    border-radius: 8px;
+    gap: 5px;
+    padding: 5px 10px;
+    background: rgba(255, 107, 26, 0.12);
+    border: 1px solid rgba(255, 133, 51, 0.35);
+    border-radius: 4px;
     color: var(--ox-text-main);
-    font-family: var(--font-heading);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .dev-btn:hover {
     background: var(--ox-orange-primary);
-    color: #ffffff;
-    box-shadow: 0 0 12px var(--ox-orange-glow);
+    color: #0d0f13;
 }
 
 .dev-btn-clear {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: rgba(239, 68, 68, 0.4);
-    color: #f87171;
+    background: rgba(229, 72, 77, 0.14);
+    border-color: rgba(229, 72, 77, 0.4);
+    color: #fca5a5;
 }
 
 .dev-btn-clear:hover {
-    background: #ef4444;
+    background: #e5484d;
     color: #ffffff;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
 }

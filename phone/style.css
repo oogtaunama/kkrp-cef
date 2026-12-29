@@ -10,7 +10,7 @@
     --screen-radius: 36px;
     
     /* iOS Colors */
-    --ios-blue: #007aff;
+    --ios-blue: #ff6b1a;
     --ios-green: #34c759;
     --ios-indigo: #5856d6;
     --ios-orange: #ff9500;
@@ -90,7 +90,7 @@ body.browser-preview .phone-device-wrapper {
     opacity: 0;
     pointer-events: none;
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
-    filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.85));
+    
 }
 
 .phone-device-wrapper.phone-visible {
@@ -146,7 +146,7 @@ body.browser-preview .phone-device-wrapper {
     position: absolute;
     background: #2a2a2e;
     border-radius: 4px;
-    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
     cursor: pointer;
     z-index: 1;
 }
@@ -187,11 +187,7 @@ body.browser-preview .phone-device-wrapper {
     background: #09090b;
     border-radius: var(--phone-radius);
     padding: 10px;
-    box-shadow: 
-        0 0 0 2px #3f3f46,
-        0 0 0 4px #18181b,
-        inset 0 0 0 1px rgba(255, 255, 255, 0.15),
-        inset 0 0 12px rgba(0, 0, 0, 0.8);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -228,7 +224,7 @@ body.browser-preview .phone-device-wrapper {
     height: 10px;
     background: radial-gradient(circle at 35% 35%, #1e1b4b 0%, #030712 80%);
     border-radius: 50%;
-    box-shadow: inset 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -414,7 +410,7 @@ body.browser-preview .phone-device-wrapper {
 }
 
 .phone-screen[data-wallpaper="pacific-blue"] {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #0f172a 100%);
+    background: linear-gradient(135deg, #ff6b1a 0%, #0369a1 40%, #0f172a 100%);
 }
 
 .phone-screen[data-wallpaper="emerald-flow"] {
@@ -461,9 +457,7 @@ body.browser-preview .phone-device-wrapper {
 /* App Screens Generic Header */
 .app-screen {
     background: rgba(15, 23, 42, 0.94);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border-radius: var(--screen-radius);
+border-radius: var(--screen-radius);
     overflow: hidden;
     -webkit-mask-image: -webkit-radial-gradient(white, black);
     mask-image: radial-gradient(white, black);
@@ -531,8 +525,7 @@ body.browser-preview .phone-device-wrapper {
     padding-right: 20px;
     text-align: center;
     background: rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(0px);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
@@ -570,7 +563,6 @@ body.browser-preview .phone-device-wrapper {
     align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(10px);
 }
 
 .lock-icon {
@@ -578,7 +570,7 @@ body.browser-preview .phone-device-wrapper {
     height: 15px;
     fill: #ffffff;
     opacity: 0.95;
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+    
 }
 
 .lock-swipe-hint {
@@ -643,8 +635,7 @@ body.browser-preview .phone-device-wrapper {
     background: rgba(30, 30, 35, 0.65);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #ffffff;
-    backdrop-filter: blur(20px);
-    cursor: pointer;
+cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -658,7 +649,7 @@ body.browser-preview .phone-device-wrapper {
 .lock-action-btn.active {
     background: #ffffff;
     color: #000000;
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+    box-shadow: none;
 }
 .lock-action-btn.active svg {
     fill: #000000;
@@ -673,8 +664,7 @@ body.browser-preview .phone-device-wrapper {
     padding: 6px 14px;
     border-radius: 20px;
     background: rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+border: 1px solid rgba(255, 255, 255, 0.15);
     animation: bounceUp 1.8s infinite ease-in-out;
     transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -730,8 +720,7 @@ body.browser-preview .phone-device-wrapper {
 
 .date-weather-widget {
     background: rgba(30, 41, 59, 0.55);
-    backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
     padding: 12px 14px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -805,7 +794,7 @@ body.browser-preview .phone-device-wrapper {
     height: 28px;
     fill: #ffffff;
     display: block;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+    
 }
 .app-item:hover .app-icon {
     filter: brightness(1.1);
@@ -847,23 +836,21 @@ body.browser-preview .phone-device-wrapper {
 .icon-contacts { background: linear-gradient(135deg, #ff9500 0%, #f97316 100%); }
 .icon-bank { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
 .icon-twitter { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid rgba(255,255,255,0.15); }
-.icon-garage { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); }
+.icon-garage { background: linear-gradient(135deg, #ff8533 0%, #4338ca 100%); }
 .icon-yellowpages { background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); }
-.icon-dispatch { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
+.icon-dispatch { background: linear-gradient(135deg, #e5484d 0%, #b91c1c 100%); }
 .icon-camera { background: linear-gradient(135deg, #64748b 0%, #334155 100%); }
 .icon-photos { background: radial-gradient(circle, #f43f5e 0%, #a855f7 50%, #06b6d4 100%); }
 .icon-notes { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-.icon-calculator { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+.icon-calculator { background: linear-gradient(135deg, #ff8533 0%, #1d4ed8 100%); }
 .icon-settings { background: linear-gradient(135deg, #94a3b8 0%, #475569 100%); }
-.icon-gps { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); }
+.icon-gps { background: linear-gradient(135deg, #ff6b1a 0%, #2563eb 100%); }
 
 /* iOS Frosted Glass Bottom Dock */
 .ios-dock {
     width: 100%;
     background: rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 28px;
     padding: 8px 14px;
     display: flex;
@@ -943,13 +930,13 @@ body.browser-preview .phone-device-wrapper {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .phone-tab.active {
     background: var(--ios-blue);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 122, 255, 0.4);
+    box-shadow: none;
 }
 
 .phone-tab-content {
@@ -1144,7 +1131,7 @@ body.browser-preview .phone-device-wrapper {
     justify-content: center;
     font-size: 34px;
     color: #ffffff;
-    box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+    box-shadow: none;
     margin-bottom: 12px;
 }
 
@@ -1153,9 +1140,9 @@ body.browser-preview .phone-device-wrapper {
 }
 
 @keyframes pulseRing {
-    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6); }
-    70% { box-shadow: 0 0 0 20px rgba(52, 199, 89, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+    0% { box-shadow: none; }
+    70% { box-shadow: none; }
+    100% { box-shadow: none; }
 }
 
 .caller-name {
@@ -1172,8 +1159,8 @@ body.browser-preview .phone-device-wrapper {
 .call-status-pill {
     margin-top: 10px;
     font-size: 12px;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.15);
+    color: #ffad5a;
+    background: rgba(255, 173, 90, 0.15);
     padding: 3px 12px;
     border-radius: 12px;
 }
@@ -1210,7 +1197,7 @@ body.browser-preview .phone-device-wrapper {
 .call-tool-btn.active {
     background: #ffffff !important;
     color: #09090b !important;
-    box-shadow: 0 0 16px rgba(255, 255, 255, 0.45) !important;
+    box-shadow: none;
 }
 .call-tool-btn.active svg {
     fill: #09090b !important;
@@ -1285,7 +1272,7 @@ body.browser-preview .phone-device-wrapper {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #0ea5e9 0%, #ff8533 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1381,7 +1368,7 @@ body.browser-preview .phone-device-wrapper {
     background: rgba(14, 165, 233, 0.25) !important;
     border: 1px solid rgba(14, 165, 233, 0.4);
 }
-.location-bubble i { font-size: 18px; color: #38bdf8; }
+.location-bubble i { font-size: 18px; color: #ffad5a; }
 
 .chat-input-bar {
     display: flex;
@@ -1395,7 +1382,7 @@ body.browser-preview .phone-device-wrapper {
 .chat-tool-btn {
     background: rgba(255, 255, 255, 0.1);
     border: none;
-    color: #38bdf8;
+    color: #ffad5a;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -1444,7 +1431,7 @@ body.browser-preview .phone-device-wrapper {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    background: linear-gradient(135deg, #f59e0b 0%, #e5484d 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1555,9 +1542,9 @@ body.browser-preview .phone-device-wrapper {
     pointer-events: none;
 }
 .c-act-call { color: #34c759; background: rgba(52, 199, 89, 0.2); }
-.c-act-sms { color: #38bdf8; background: rgba(56, 189, 248, 0.2); }
+.c-act-sms { color: #ffad5a; background: rgba(255, 173, 90, 0.2); }
 .c-act-share { color: #a855f7; background: rgba(168, 85, 247, 0.22); }
-.c-act-del { color: #ef4444; background: rgba(239, 68, 68, 0.2); }
+.c-act-del { color: #e5484d; background: rgba(239, 68, 68, 0.2); }
 
 /* ==========================================================================
    7. APP: FLEECA BANK (M-Banking)
@@ -1570,7 +1557,7 @@ body.browser-preview .phone-device-wrapper {
     background: linear-gradient(135deg, #064e3b 0%, #065f46 40%, #047857 100%);
     border-radius: 20px;
     padding: 18px;
-    box-shadow: 0 12px 25px rgba(6, 78, 59, 0.4);
+    box-shadow: none;
     border: 1px solid rgba(16, 185, 129, 0.3);
     position: relative;
     overflow: hidden;
@@ -1605,7 +1592,7 @@ body.browser-preview .phone-device-wrapper {
     height: 24px;
     background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
     border-radius: 5px;
-    box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+    box-shadow: none;
 }
 
 .card-balance-wrap {
@@ -1725,7 +1712,7 @@ body.browser-preview .phone-device-wrapper {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #38bdf8 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #ffad5a 0%, #1e40af 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1822,7 +1809,7 @@ body.browser-preview .phone-device-wrapper {
 }
 
 .veh-gps-btn {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    background: linear-gradient(135deg, #ff6b1a 0%, #0369a1 100%);
     border: none;
     color: #ffffff;
     padding: 8px;
@@ -1970,7 +1957,7 @@ body.browser-preview .phone-device-wrapper {
     border-radius: 20px;
     margin: 6px 10px;
     overflow: hidden;
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2037,7 +2024,7 @@ body.browser-preview .phone-device-wrapper {
     border-radius: 50%;
     background: #ffffff;
     border: 4px solid #000000;
-    box-shadow: 0 0 0 2px #ffffff;
+    box-shadow: none;
     cursor: pointer;
     transition: transform 0.1s ease;
 }
@@ -2113,19 +2100,19 @@ body.browser-preview .phone-device-wrapper {
 
 /* Contact Share Styles */
 .c-act-share {
-    background: rgba(0, 122, 255, 0.2);
+    background: rgba(255, 107, 26, 0.2);
     color: #60a5fa;
 }
 .c-act-share:hover {
-    background: rgba(0, 122, 255, 0.4);
+    background: rgba(255, 107, 26, 0.4);
 }
 
 .my-card-share-btn {
     display: flex;
     align-items: center;
     gap: 5px;
-    background: rgba(0, 122, 255, 0.25);
-    border: 1px solid rgba(0, 122, 255, 0.45);
+    background: rgba(255, 107, 26, 0.25);
+    border: 1px solid rgba(255, 107, 26, 0.45);
     color: #ffffff;
     border-radius: 14px;
     padding: 6px 12px;
@@ -2137,7 +2124,7 @@ body.browser-preview .phone-device-wrapper {
 }
 .my-card-share-btn:active {
     transform: scale(0.94);
-    background: rgba(0, 122, 255, 0.45);
+    background: rgba(255, 107, 26, 0.45);
 }
 
 /* ==========================================================================
@@ -2212,7 +2199,7 @@ body.browser-preview .phone-device-wrapper {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    background: linear-gradient(135deg, #ff6b1a 0%, #ffad5a 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2259,7 +2246,7 @@ body.browser-preview .phone-device-wrapper {
     margin-right: 10px;
 }
 .bg-orange { background: #f97316; }
-.bg-blue { background: #0284c7; }
+.bg-blue { background: #ff6b1a; }
 .bg-purple { background: #9333ea; }
 
 .settings-label {
@@ -2313,7 +2300,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     transition: border 0.15s ease, transform 0.1s ease;
 }
 .wall-preset:hover { transform: scale(1.03); }
-.wall-preset.active { border-color: #38bdf8; }
+.wall-preset.active { border-color: #ffad5a; }
 
 .wall-preset[data-wall="ios13-wave"] {
     background: radial-gradient(circle, #ff4b2b 0%, #0072ff 100%);
@@ -2325,7 +2312,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     background: linear-gradient(180deg, #701a75 0%, #ea580c 100%);
 }
 .wall-preset[data-wall="pacific-blue"] {
-    background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);
+    background: linear-gradient(135deg, #ff6b1a 0%, #0f172a 100%);
 }
 .wall-preset[data-wall="emerald-flow"] {
     background: linear-gradient(135deg, #059669 0%, #022c22 100%);
@@ -2355,9 +2342,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     left: 10px;
     right: 10px;
     background: rgba(244, 246, 249, 0.96);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border-radius: 18px;
+border-radius: 18px;
     padding: 10px 14px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.15);
     z-index: 99999;
@@ -2389,9 +2374,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     right: 12px;
     height: 38px;
     background: rgba(20, 20, 24, 0.95);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(52, 199, 89, 0.45);
+border: 1px solid rgba(52, 199, 89, 0.45);
     border-radius: 20px;
     display: none;
     align-items: center;
@@ -2399,7 +2382,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     padding: 0 12px;
     z-index: 1000;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 12px rgba(52, 199, 89, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     animation: slideDownIsland 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -2424,7 +2407,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     height: 8px;
     border-radius: 50%;
     background: #34c759;
-    box-shadow: 0 0 8px #34c759;
+    box-shadow: none;
     animation: pulseIslandDot 1.2s infinite alternate;
     flex-shrink: 0;
 }
@@ -2462,7 +2445,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #ef4444;
+    background: #e5484d;
     border: none;
     display: flex;
     align-items: center;
@@ -2557,9 +2540,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    z-index: 700;
+z-index: 700;
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -2573,9 +2554,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     width: 100%;
     max-height: 85%;
     background: rgba(22, 22, 26, 0.96);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 20px;
     padding: 14px 14px 12px;
     display: flex;
@@ -2647,7 +2626,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 
 .dispatch-gps-notice {
     font-size: 10px;
-    color: #38bdf8;
+    color: #ffad5a;
     margin-top: 4px;
 }
 
@@ -2671,7 +2650,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 .btn-secondary { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
 .btn-primary { background: var(--ios-blue); color: #ffffff; }
 .btn-success { background: #10b981; color: #ffffff; }
-.btn-danger { background: #ef4444; color: #ffffff; }
+.btn-danger { background: #e5484d; color: #ffffff; }
 
 /* Share Contact Custom Modals */
 .id-input-group {
@@ -2684,8 +2663,8 @@ input:checked + .slider:before { transform: translateX(18px); }
 }
 
 .share-contact-badge {
-    background: rgba(0, 122, 255, 0.15);
-    border: 1px solid rgba(0, 122, 255, 0.35);
+    background: rgba(255, 107, 26, 0.15);
+    border: 1px solid rgba(255, 107, 26, 0.35);
     border-radius: 10px;
     padding: 7px 10px;
     display: flex;
@@ -2734,8 +2713,8 @@ input:checked + .slider:before { transform: translateX(18px); }
     box-sizing: border-box;
 }
 .nearby-player-item:active {
-    background: rgba(0, 122, 255, 0.35);
-    border-color: #007aff;
+    background: rgba(255, 107, 26, 0.35);
+    border-color: #ff6b1a;
     transform: scale(0.98);
 }
 .nearby-player-info {
@@ -2752,7 +2731,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 }
 .nearby-player-id {
     font-weight: 700;
-    color: #38bdf8;
+    color: #ffad5a;
     font-size: 12px;
 }
 .nearby-player-name {
@@ -2789,8 +2768,8 @@ input:checked + .slider:before { transform: translateX(18px); }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(255, 173, 90, 0.15);
+    border: 1px solid rgba(255, 173, 90, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2813,7 +2792,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 }
 .confirm-contact-box span {
     font-size: 12px;
-    color: #38bdf8;
+    color: #ffad5a;
     font-weight: 700;
 }
 .confirm-question-sub {
@@ -2921,7 +2900,7 @@ svg {
 .lock-action-btn svg { width: 18px; height: 18px; fill: #ffffff; }
 .unlock-swipe-pill svg { width: 14px; height: 14px; fill: rgba(255, 255, 255, 0.7); }
 .dispatch-icon svg { width: 24px; height: 24px; fill: #ffffff; }
-.chat-tool-btn svg { width: 16px; height: 16px; fill: #38bdf8; }
+.chat-tool-btn svg { width: 16px; height: 16px; fill: #ffad5a; }
 .chat-send-btn svg { width: 14px; height: 14px; fill: #ffffff; }
 .modal-close-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -2934,9 +2913,7 @@ svg {
     left: 12px;
     right: 12px;
     background: rgba(28, 28, 30, 0.94);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 16px;
     padding: 10px 12px;
     display: flex;
@@ -2960,7 +2937,7 @@ svg {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: linear-gradient(135deg, #0a84ff, #0066cc);
+    background: linear-gradient(135deg, #ff6b1a, #0066cc);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3107,13 +3084,13 @@ svg {
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 .gps-tab-btn.active {
     background: #2563eb;
     color: #ffffff;
-    border-color: #3b82f6;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    border-color: #ff8533;
+    box-shadow: none;
 }
 .gps-locations-list {
     flex: 1;
@@ -3132,7 +3109,7 @@ svg {
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 .gps-card:hover {
     background: rgba(255, 255, 255, 0.16);
@@ -3176,7 +3153,7 @@ svg {
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 .gps-card:hover .gps-card-btn {
     background: #2563eb;
@@ -3202,7 +3179,7 @@ svg {
     align-items: flex-start;
     gap: 10px;
     position: relative;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 .note-card:hover {
     background: rgba(255, 255, 255, 0.14);

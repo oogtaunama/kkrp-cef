@@ -1,14 +1,14 @@
 /**
  * ============================================================================
  * MODERN LOCKER UI - KOTA KECILKU ROLEPLAY
- * Clean Orange Cyber Glassmorphism (#ff9800 / #ffa726 / #f57c00)
+ * Clean Orange Cyber Glassmorphism (#ff6b1a / #ffad5a / #d9520b)
  * ============================================================================
  */
 
 :root {
-    --primary-orange: #ff9800;
-    --primary-orange-light: #ffb74d;
-    --primary-orange-dark: #f57c00;
+    --primary-orange: #ff6b1a;
+    --primary-orange-light: #ffd2a6;
+    --primary-orange-dark: #d9520b;
     --primary-orange-glow: rgba(255, 152, 0, 0.35);
     --primary-orange-subtle: rgba(255, 152, 0, 0.12);
 
@@ -23,7 +23,7 @@
     --text-muted: #64748b;
 
     --status-success: #10b981;
-    --status-danger: #ef4444;
+    --status-danger: #e5484d;
 
     --font-heading: 'Chakra Petch', sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -62,9 +62,7 @@ body.preview-mode {
     justify-content: center;
     padding: 24px;
     background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    position: fixed;
+position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
@@ -86,7 +84,7 @@ body.preview-mode {
     background: var(--bg-dark-base);
     border: 1px solid var(--border-glass);
     border-radius: 20px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px var(--primary-orange-subtle);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     position: relative;
@@ -112,7 +110,7 @@ body.preview-mode {
     right: 10%;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--primary-orange), transparent);
-    box-shadow: 0 0 16px var(--primary-orange);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -229,13 +227,13 @@ body.preview-mode {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-close:hover {
     background: rgba(239, 68, 68, 0.2);
     border-color: rgba(239, 68, 68, 0.4);
-    color: #ef4444;
+    color: #e5484d;
     transform: rotate(90deg);
 }
 
@@ -254,7 +252,7 @@ body.preview-mode {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-glass);
     border-radius: 14px;
-    transition: all 0.25s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .duty-banner.on-duty {
@@ -273,13 +271,13 @@ body.preview-mode {
     height: 14px;
     border-radius: 50%;
     background: #64748b;
-    box-shadow: 0 0 10px rgba(100, 116, 139, 0.4);
-    transition: all 0.3s ease;
+    box-shadow: none;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .duty-banner.on-duty .duty-indicator {
     background: var(--status-success);
-    box-shadow: 0 0 14px var(--status-success);
+    box-shadow: none;
     animation: dutyPulse 2s infinite ease-in-out;
 }
 
@@ -325,22 +323,22 @@ body.preview-mode {
     font-weight: 700;
     letter-spacing: 0.5px;
     cursor: pointer;
-    box-shadow: 0 4px 16px var(--primary-orange-glow);
-    transition: all 0.2s ease;
+    box-shadow: none;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-duty-toggle:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px var(--primary-orange-glow);
+    box-shadow: none;
 }
 
 .duty-banner.on-duty .btn-duty-toggle {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+    background: linear-gradient(135deg, #e5484d, #dc2626);
+    box-shadow: none;
 }
 
 .duty-banner.on-duty .btn-duty-toggle:hover {
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -404,7 +402,7 @@ body.preview-mode {
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-secondary:hover {
@@ -431,7 +429,7 @@ body.preview-mode {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     position: relative;
     overflow: hidden;
 }
@@ -440,7 +438,7 @@ body.preview-mode {
     background: var(--bg-card-hover);
     border-color: var(--border-orange);
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 20px var(--primary-orange-subtle);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 .uniform-card.active-skin {
@@ -473,7 +471,7 @@ body.preview-mode {
     justify-content: center;
     color: var(--primary-orange-light);
     margin-bottom: 12px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .uniform-card:hover .uniform-icon-wrap {
@@ -510,13 +508,13 @@ body.preview-mode {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-equip-uniform:hover {
     background: var(--primary-orange);
     color: #ffffff;
-    box-shadow: 0 4px 12px var(--primary-orange-glow);
+    box-shadow: none;
 }
 
 /* ==========================================================================

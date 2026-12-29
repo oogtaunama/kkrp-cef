@@ -80,7 +80,8 @@ function formatCurrency(val) {
 }
 
 /**
- * Update level isi Hexagon (mengatur clipPath rect SVG dari bawah ke atas)
+ * Update level isi NoPixel 4.0 Status Tile (SVG perimeter ring + subtle tint fill)
+ * Tetap menggunakan signature & ID lama agar kompatibel 100% dengan seluruh event server
  */
 function setHexProgress(rectId, value, itemId = null, criticalThreshold = null, invertCritical = false) {
     const rect = document.getElementById(rectId);
@@ -88,23 +89,25 @@ function setHexProgress(rectId, value, itemId = null, criticalThreshold = null, 
 
     const num = Number(value);
     const clamped = isNaN(num) ? 0 : Math.max(0, Math.min(100, num));
-    
-    // Hitung posisi Y dan Height untuk pengisian dari bawah ke atas
-    const fillHeight = (HEX_HEIGHT * (clamped / 100));
-    const yPos = HEX_HEIGHT - fillHeight;
 
-    rect.setAttribute('y', yPos);
-    rect.setAttribute('height', fillHeight);
+    // Mode baru: SVG rounded-square perimeter ring (pathLength="100")
+    if (rect.classList.contains('tile-ring-fill')) {
+        rect.style.strokeDashoffset = String(100 - clamped);
+    } else {
+        // Fallback kompatibilitas clipPath rect lama
+        const fillHeight = (HEX_HEIGHT * (clamped / 100));
+        const yPos = HEX_HEIGHT - fillHeight;
+        rect.setAttribute('y', yPos);
+        rect.setAttribute('height', fillHeight);
+    }
 
-    if (itemId && criticalThreshold !== null) {
-        const itemEl = document.getElementById(itemId);
-        if (itemEl) {
+    // Sinkronkan tinggi wash tint tipis di dalam tile
+    const tileEl = (itemId && document.getElementById(itemId)) || rect.closest('.hex-item');
+    if (tileEl) {
+        tileEl.style.setProperty('--pct', `${clamped}%`);
+        if (criticalThreshold !== null) {
             const isCrit = invertCritical ? (clamped >= criticalThreshold) : (clamped <= criticalThreshold);
-            if (isCrit) {
-                itemEl.classList.add('critical');
-            } else {
-                itemEl.classList.remove('critical');
-            }
+            tileEl.classList.toggle('critical', isCrit);
         }
     }
 }
@@ -156,12 +159,16 @@ function updateRpmTicks(speed, maxSpeed = 160) {
         if (index < activeCount) {
             tick.classList.add('active');
             if (index >= totalTicks - 3) {
+                tick.classList.remove('high');
                 tick.classList.add('redline');
-            } else {
+            } else if (index >= Math.floor(totalTicks * 0.55)) {
                 tick.classList.remove('redline');
+                tick.classList.add('high');
+            } else {
+                tick.classList.remove('high', 'redline');
             }
         } else {
-            tick.classList.remove('active', 'redline');
+            tick.classList.remove('active', 'high', 'redline');
         }
     });
 }
@@ -471,11 +478,9 @@ window.addEventListener('DOMContentLoaded', () => {
                     const clampedFuel = Math.max(0, Math.min(100, Number(data.fuel)));
                     fuelFill.style.height = `${clampedFuel}%`;
                     if (clampedFuel <= 15) {
-                        fuelFill.style.background = '#ef4444';
-                        fuelFill.style.boxShadow = '0 0 6px #ef4444';
+                        fuelFill.style.background = '#e5484d';
                     } else {
-                        fuelFill.style.background = '#ffffff';
-                        fuelFill.style.boxShadow = '0 0 6px rgba(255, 255, 255, 0.7)';
+                        fuelFill.style.background = '#ffad5a';
                     }
                 }
 

@@ -2,15 +2,15 @@
    KKRP TABLET UI - NoPixel 4.0 Style Dark Mode with Orange Accents
    Server: Kota Kecilku Roleplay (SA-MP / open.mp)
    Color Palette:
-   - Background Dark: #0b0e14 / #11141a / #181d24
-   - Accent Primary: #ff8c00 / #ff7a00
-   - Accent Soft: #ffa726 / #ffb74d
+   - Background Dark: #0d0f13 / #11141a / #181d24
+   - Accent Primary: #ff6b1a / #ff6b1a
+   - Accent Soft: #ffad5a / #ffd2a6
    - Glass Card: rgba(255, 255, 255, 0.04)
    - Border Accent: rgba(255, 140, 0, 0.22)
    ========================================================================== */
 
 :root {
-    --bg-main: #0b0e14;
+    --bg-main: #0d0f13;
     --bg-dark: #11141a;
     --bg-surface: #181d24;
     --bg-card: rgba(24, 29, 36, 0.72);
@@ -19,10 +19,10 @@
     --glass-border: rgba(255, 140, 0, 0.22);
     --glass-border-hover: rgba(255, 140, 0, 0.45);
     
-    --orange-primary: #ff8c00;
-    --orange-hover: #ff7a00;
-    --orange-soft: #ffa726;
-    --orange-amber: #ffb74d;
+    --orange-primary: #ff6b1a;
+    --orange-hover: #ff6b1a;
+    --orange-soft: #ffad5a;
+    --orange-amber: #ffd2a6;
     --orange-glow: rgba(255, 140, 0, 0.35);
     --orange-dim: rgba(255, 140, 0, 0.12);
 
@@ -31,8 +31,8 @@
     --text-dim: #64748b;
     --text-dark: #334155;
 
-    --green-accent: #22c55e;
-    --red-accent: #ef4444;
+    --green-accent: #34c77b;
+    --red-accent: #e5484d;
     --amber-accent: #f59e0b;
 
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -70,8 +70,7 @@ body.tablet-viewport {
     width: 100%;
     height: 100%;
     background: radial-gradient(circle at center, rgba(11, 14, 20, 0.45) 0%, rgba(11, 14, 20, 0.75) 100%);
-    backdrop-filter: blur(4px);
-    z-index: 10;
+z-index: 10;
     transition: opacity 0.3s ease;
 }
 
@@ -87,14 +86,13 @@ body.tablet-viewport {
     pointer-events: none;
     background: rgba(17, 20, 26, 0.92);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    padding: 10px 20px;
+padding: 10px 20px;
     border-radius: 999px;
     display: flex;
     align-items: center;
     gap: 12px;
     z-index: 1000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--orange-dim);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
@@ -152,8 +150,7 @@ body.tablet-viewport {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     border-right: 1px solid rgba(255, 255, 255, 0.08);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 140, 0, 0.15);
+box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
     padding: 12px 18px;
     border-radius: 12px;
     min-width: 290px;
@@ -162,7 +159,7 @@ body.tablet-viewport {
     align-items: flex-start;
     gap: 12px;
     animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .toast-card.toast-success {
@@ -297,11 +294,7 @@ body.tablet-viewport {
     background: #12161e;
     border-radius: 30px;
     padding: 12px;
-    box-shadow: 
-        0 0 0 2px #262e3d,
-        0 0 0 3px #0f131a,
-        0 25px 60px rgba(0, 0, 0, 0.7),
-        0 0 50px rgba(255, 140, 0, 0.12);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -329,7 +322,7 @@ body.tablet-viewport {
     border-radius: 50%;
     background: #090c10;
     border: 1px solid #1f2735;
-    box-shadow: inset 0 0 2px #00aaff;
+    box-shadow: none;
 }
 
 .ambient-sensor {
@@ -361,7 +354,7 @@ body.tablet-viewport {
     background: 
         radial-gradient(circle at 85% 15%, rgba(255, 140, 0, 0.18) 0%, transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(255, 122, 0, 0.12) 0%, transparent 45%),
-        linear-gradient(135deg, #0b0e14 0%, #11151c 50%, #161c26 100%);
+        linear-gradient(135deg, #0d0f13 0%, #11151c 50%, #161c26 100%);
 }
 
 /* Wallpaper Preset: Cyberpunk Grid */
@@ -401,8 +394,7 @@ body.tablet-viewport {
     width: 100%;
     height: 100%;
     background: rgba(7, 9, 13, 0.96);
-    backdrop-filter: blur(25px);
-    z-index: 100;
+z-index: 100;
     display: none;
     justify-content: center;
     align-items: center;
@@ -425,7 +417,7 @@ body.tablet-viewport {
 .sleep-lock-icon {
     font-size: 32px;
     color: var(--orange-primary);
-    filter: drop-shadow(0 0 12px var(--orange-glow));
+    
     margin-bottom: 8px;
 }
 
@@ -434,7 +426,7 @@ body.tablet-viewport {
     font-weight: 800;
     letter-spacing: -2px;
     color: var(--text-pure);
-    text-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+    text-shadow: none;
 }
 
 .sleep-date {
@@ -472,8 +464,7 @@ body.tablet-viewport {
     justify-content: space-between;
     align-items: center;
     background: rgba(11, 14, 20, 0.65);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     z-index: 50;
     font-size: 12px;
     font-weight: 600;
@@ -506,7 +497,7 @@ body.tablet-viewport {
     height: 6px;
     border-radius: 50%;
     background: var(--orange-primary);
-    box-shadow: 0 0 8px var(--orange-primary);
+    box-shadow: none;
     animation: pulseGps 1.5s infinite;
 }
 
@@ -607,7 +598,7 @@ body.tablet-viewport {
     height: 100%;
     background: linear-gradient(90deg, var(--orange-soft), var(--orange-primary));
     border-radius: 1px;
-    box-shadow: 0 0 6px rgba(255, 140, 0, 0.5);
+    box-shadow: none;
 }
 
 .status-close-btn {
@@ -621,7 +612,7 @@ body.tablet-viewport {
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     margin-left: 6px;
 }
 
@@ -692,8 +683,7 @@ body.tablet-viewport {
 .glass-card {
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    border-radius: 18px;
+border-radius: 18px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
@@ -737,7 +727,7 @@ body.tablet-viewport {
     align-items: center;
     font-size: 24px;
     color: var(--orange-soft);
-    box-shadow: 0 0 20px var(--orange-dim);
+    box-shadow: none;
 }
 
 .citizen-badge {
@@ -849,7 +839,7 @@ body.tablet-viewport {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -899,23 +889,23 @@ body.tablet-viewport {
 }
 
 .app-icon-item:hover .app-icon-box {
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6), 0 0 20px var(--orange-glow);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
 }
 
 .icon-tdm {
-    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    background: linear-gradient(135deg, #e5484d, #b91c1c);
     color: #ffffff;
-    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.35);
+    box-shadow: none;
 }
 
 .icon-race {
-    background: linear-gradient(135deg, #ff7a00, #ea580c);
+    background: linear-gradient(135deg, #ff6b1a, #ea580c);
     color: #ffffff;
-    box-shadow: 0 10px 22px rgba(255, 122, 0, 0.35);
+    box-shadow: none;
 }
 
 .icon-maps {
-    background: linear-gradient(135deg, #ff8c00, #ff5722);
+    background: linear-gradient(135deg, #ff6b1a, #ff5722);
     color: #ffffff;
 }
 
@@ -926,7 +916,7 @@ body.tablet-viewport {
 }
 
 .icon-garage {
-    background: linear-gradient(135deg, #ff7a00, #d97706);
+    background: linear-gradient(135deg, #ff6b1a, #d97706);
     color: #ffffff;
 }
 
@@ -1005,13 +995,13 @@ body.tablet-viewport {
     align-items: center;
     font-size: 15px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-app-back:hover {
     background: var(--orange-primary);
     border-color: var(--orange-soft);
-    box-shadow: 0 0 15px var(--orange-glow);
+    box-shadow: none;
 }
 
 .app-header-title {
@@ -1041,7 +1031,7 @@ body.tablet-viewport {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -1050,7 +1040,7 @@ body.tablet-viewport {
 .btn-refresh:hover {
     background: var(--orange-primary);
     color: #ffffff;
-    box-shadow: 0 0 16px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* Global SVG & Vector Icon Styling */
@@ -1118,7 +1108,7 @@ svg {
 
 .tag-tdm {
     background: rgba(239, 68, 68, 0.15);
-    border: 1px solid #ef4444;
+    border: 1px solid #e5484d;
     color: #fca5a5;
 }
 
@@ -1180,29 +1170,29 @@ svg {
     border: none;
     color: #ffffff;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    transition: all 0.22s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-tdm-action {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    box-shadow: 0 4px 18px rgba(239, 68, 68, 0.4);
+    background: linear-gradient(135deg, #e5484d, #dc2626);
+    box-shadow: none;
 }
 
 .btn-tdm-action:hover {
     filter: brightness(1.15);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+    box-shadow: none;
 }
 
 .btn-race-action {
     background: linear-gradient(135deg, var(--orange-soft), var(--orange-primary));
-    box-shadow: 0 4px 18px var(--orange-glow);
+    box-shadow: none;
 }
 
 .btn-race-action:hover {
     filter: brightness(1.15);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px var(--orange-glow);
+    box-shadow: none;
 }
 
 .btn-sub-action {
@@ -1217,7 +1207,7 @@ svg {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-sub-action:hover {
@@ -1272,13 +1262,13 @@ svg {
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-dweb-legacy:hover {
     background: var(--orange-primary);
     color: #ffffff;
-    box-shadow: 0 0 16px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -1315,12 +1305,12 @@ svg {
     font-size: 13px;
     font-family: var(--font-sans);
     outline: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .search-input-wrapper input:focus {
     border-color: var(--orange-primary);
-    box-shadow: 0 0 14px var(--orange-dim);
+    box-shadow: none;
 }
 
 .category-chips {
@@ -1344,7 +1334,7 @@ svg {
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .chip-btn:hover {
@@ -1357,7 +1347,7 @@ svg {
     background: linear-gradient(135deg, var(--orange-soft), var(--orange-primary));
     color: #ffffff;
     border-color: var(--orange-primary);
-    box-shadow: 0 4px 12px var(--orange-glow);
+    box-shadow: none;
 }
 
 .waypoints-grid {
@@ -1377,20 +1367,20 @@ svg {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: all 0.22s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .waypoint-card:hover {
     background: var(--bg-card-hover);
     border-color: var(--orange-primary);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px var(--orange-dim);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .waypoint-card.is-active-gps {
     border-color: var(--orange-primary);
     background: rgba(255, 140, 0, 0.1);
-    box-shadow: 0 0 20px var(--orange-glow);
+    box-shadow: none;
 }
 
 .wp-meta {
@@ -1443,8 +1433,8 @@ svg {
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px var(--orange-glow);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: none;
 }
 
 .btn-set-gps:hover {
@@ -1454,7 +1444,7 @@ svg {
 
 .btn-set-gps.active-state {
     background: var(--green-accent);
-    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -1512,7 +1502,7 @@ svg {
     position: relative;
     cursor: pointer;
     font-size: 16px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-cart-toggle:hover {
@@ -1556,7 +1546,7 @@ svg {
     height: 6px;
     border-radius: 50%;
     background: var(--green-accent);
-    box-shadow: 0 0 6px var(--green-accent);
+    box-shadow: none;
 }
 
 .darkweb-body-layout {
@@ -1585,13 +1575,13 @@ svg {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dw-item-card:hover {
     border-color: var(--orange-primary);
     background: rgba(24, 30, 42, 0.95);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px var(--orange-dim);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .dw-item-top {
@@ -1697,7 +1687,7 @@ svg {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1707,7 +1697,7 @@ svg {
 .btn-add-cart:hover {
     background: var(--orange-primary);
     color: #ffffff;
-    box-shadow: 0 0 12px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* Cart Drawer */
@@ -1881,8 +1871,8 @@ svg {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 16px var(--orange-glow);
-    transition: all 0.2s ease;
+    box-shadow: none;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-checkout:hover:not(:disabled) {
@@ -1944,7 +1934,7 @@ svg {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .vtab.active {
@@ -1970,14 +1960,14 @@ svg {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .vehicle-card:hover {
     background: var(--bg-card-hover);
     border-color: var(--orange-primary);
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px var(--orange-dim);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 .veh-card-header {
@@ -2067,7 +2057,7 @@ svg {
 }
 
 .fill-health {
-    background: linear-gradient(90deg, #22c55e, #10b981);
+    background: linear-gradient(90deg, #34c77b, #10b981);
 }
 
 .fill-health.warn {
@@ -2075,7 +2065,7 @@ svg {
 }
 
 .fill-health.danger {
-    background: linear-gradient(90deg, #ef4444, #dc2626);
+    background: linear-gradient(90deg, #e5484d, #dc2626);
 }
 
 .fill-fuel {
@@ -2101,8 +2091,8 @@ svg {
     justify-content: center;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px var(--orange-glow);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: none;
 }
 
 .btn-track-veh:hover {
@@ -2179,7 +2169,7 @@ svg {
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .wall-preset-card:hover {
@@ -2189,7 +2179,7 @@ svg {
 
 .wall-preset-card.active {
     border-color: var(--orange-primary);
-    box-shadow: 0 0 16px var(--orange-glow);
+    box-shadow: none;
     background: rgba(255, 140, 0, 0.1);
 }
 
@@ -2200,11 +2190,11 @@ svg {
 }
 
 .wall-thumb-obsidian {
-    background: linear-gradient(135deg, #0b0e14 0%, #161c26 50%, #ff8c00 100%);
+    background: linear-gradient(135deg, #0d0f13 0%, #161c26 50%, #ff6b1a 100%);
 }
 
 .wall-thumb-cyber {
-    background: radial-gradient(circle, #ff8c00 0%, #07090e 70%);
+    background: radial-gradient(circle, #ff6b1a 0%, #07090e 70%);
 }
 
 .wall-thumb-carbon {
@@ -2212,7 +2202,7 @@ svg {
 }
 
 .wall-thumb-amber {
-    background: linear-gradient(160deg, #0d0e14, #ffb74d);
+    background: linear-gradient(160deg, #0d0e14, #ffd2a6);
 }
 
 .wall-preset-card span {
@@ -2276,7 +2266,7 @@ input[type="range"]::-webkit-slider-thumb {
     border-radius: 50%;
     background: var(--orange-primary);
     cursor: pointer;
-    box-shadow: 0 0 10px var(--orange-glow);
+    box-shadow: none;
     transition: transform 0.1s ease;
 }
 
@@ -2344,7 +2334,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 input:checked + .slider {
     background-color: var(--orange-primary);
-    box-shadow: 0 0 12px var(--orange-glow);
+    box-shadow: none;
 }
 
 input:checked + .slider:before {
@@ -2389,7 +2379,7 @@ input:checked + .slider:before {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-action-sleep:hover {
@@ -2412,7 +2402,7 @@ input:checked + .slider:before {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-action-close:hover {
@@ -2466,7 +2456,7 @@ input:checked + .slider:before {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .cbtn:hover {
@@ -2495,7 +2485,7 @@ input:checked + .slider:before {
 .cbtn-eq {
     background: linear-gradient(135deg, var(--orange-soft), var(--orange-primary));
     color: #ffffff;
-    box-shadow: 0 4px 12px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -2575,14 +2565,13 @@ input:checked + .slider:before {
     pointer-events: auto;
     background: rgba(17, 20, 26, 0.78);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(25px);
-    padding: 8px 16px;
+padding: 8px 16px;
     border-radius: 24px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 140, 0, 0.15);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dock-item {
@@ -2629,7 +2618,7 @@ input:checked + .slider:before {
 
 .dock-item.active .dock-dot {
     background: var(--orange-primary);
-    box-shadow: 0 0 6px var(--orange-primary);
+    box-shadow: none;
 }
 
 .dock-separator {
@@ -2664,7 +2653,7 @@ input:checked + .slider:before {
 .home-gesture-bar:hover .gesture-pill {
     background: var(--orange-primary);
     width: 140px;
-    box-shadow: 0 0 10px var(--orange-primary);
+    box-shadow: none;
 }
 
 /* Responsive Scaling for smaller screens */

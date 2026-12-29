@@ -6,10 +6,10 @@
 
 :root {
     /* Orange Color Palette */
-    --orange-primary: #ff7b00;
-    --orange-bright: #ff9500;
-    --orange-light: #ffaa33;
-    --orange-dark: #d95e00;
+    --orange-primary: #ff6b1a;
+    --orange-bright: #ff8533;
+    --orange-light: #ffad5a;
+    --orange-dark: #d9520b;
     --orange-deep: #b34700;
     --orange-glow: rgba(255, 123, 0, 0.45);
     --orange-glow-soft: rgba(255, 123, 0, 0.18);
@@ -17,12 +17,12 @@
 
     /* Backgrounds & Glass Panels */
     --bg-dark-base: rgba(10, 12, 18, 0.88);
-    --bg-panel: rgba(13, 17, 26, 0.96);
-    --bg-card: rgba(20, 25, 38, 0.92);
-    --bg-slot: rgba(18, 22, 33, 0.88);
+    --bg-panel: rgba(14, 16, 20, 0.95);
+    --bg-card: rgba(20, 23, 29, 0.95);
+    --bg-slot: rgba(18, 21, 27, 0.92);
     --bg-slot-hover: rgba(35, 42, 60, 0.95);
     --bg-slot-active: rgba(255, 123, 0, 0.22);
-    --bg-input: rgba(12, 15, 23, 0.92);
+    --bg-input: #0d0f13;
 
     /* Borders */
     --border-subtle: rgba(255, 255, 255, 0.07);
@@ -42,14 +42,14 @@
     --font-mono: 'Chakra Petch', monospace;
 
     /* Shadows */
-    --shadow-panel: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 123, 0, 0.08);
-    --shadow-orange: 0 0 20px rgba(255, 123, 0, 0.4);
-    --shadow-slot: inset 0 0 15px rgba(0, 0, 0, 0.5);
+    --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.58);
+    --shadow-orange: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-slot: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 
     /* Radius */
     --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
     --radius-full: 9999px;
 }
 
@@ -112,7 +112,7 @@ body {
     border: 1px solid var(--border-orange);
     border-left: 4px solid var(--orange-primary);
     border-radius: var(--radius-sm);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), var(--shadow-orange);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     color: var(--text-white);
     font-size: 13px;
     font-weight: 500;
@@ -120,7 +120,7 @@ body {
 }
 
 .toast.toast-error {
-    border-left-color: #ef4444;
+    border-left-color: #e5484d;
     border-color: rgba(239, 68, 68, 0.4);
 }
 
@@ -173,16 +173,7 @@ body {
 }
 
 /* Top Subtle Orange Glowing Line for each panel */
-.glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 20px;
-    right: 20px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--orange-primary), transparent);
-    opacity: 0.8;
-}
+.glass-card::before { display: none; }
 
 /* ==========================================================================
    PANEL HEADERS
@@ -212,7 +203,7 @@ body {
     align-items: center;
     justify-content: center;
     color: var(--orange-bright);
-    box-shadow: 0 0 12px rgba(255, 123, 0, 0.2);
+    box-shadow: none;
 }
 
 .icon-wrap-orange svg {
@@ -277,7 +268,7 @@ body {
 .status-healthy {
     background: rgba(16, 185, 129, 0.16);
     border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #10b981;
+    color: #ffad5a;
 }
 
 .status-injured {
@@ -315,8 +306,8 @@ body {
     font-weight: 700;
     letter-spacing: 0.5px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: none;
 }
 
 .btn-close-inv svg {
@@ -325,10 +316,10 @@ body {
 }
 
 .btn-close-inv:hover {
-    background: #ef4444;
+    background: #e5484d;
     color: #fff;
-    border-color: #ef4444;
-    box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+    border-color: #e5484d;
+    box-shadow: none;
     transform: translateY(-1px);
 }
 
@@ -369,7 +360,7 @@ body {
 }
 
 .orange-glow {
-    box-shadow: 0 0 10px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -402,36 +393,36 @@ body {
 .hologram-silhouette {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 0 15px rgba(255, 123, 0, 0.25));
+    
 }
 
 .body-part {
-    transition: all 0.25s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     cursor: pointer;
 }
 
 .body-part:hover path:first-child {
     stroke: var(--orange-bright) !important;
     stroke-width: 2.2px !important;
-    filter: drop-shadow(0 0 8px var(--orange-primary));
+    
 }
 
 /* Status Warna Bagian Tubuh (Sehat / Peringatan / Kritis) */
 .body-part.part-healthy path:first-child {
     fill: url(#bodyHealthyGrad);
-    stroke: #ff8c00;
+    stroke: #ff6b1a;
 }
 
 .body-part.part-warn path:first-child {
     fill: url(#bodyWarnGrad);
     stroke: #fbbf24;
-    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+    
 }
 
 .body-part.part-crit path:first-child {
     fill: url(#bodyCritGrad);
-    stroke: #ef4444;
-    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.75));
+    stroke: #e5484d;
+    
     animation: pulseCritPart 1.4s infinite alternate;
 }
 
@@ -473,7 +464,7 @@ body {
     height: 5px;
     border-radius: 50%;
     background: var(--orange-bright);
-    box-shadow: 0 0 6px var(--orange-primary);
+    box-shadow: none;
 }
 
 .callout-line {
@@ -509,7 +500,7 @@ body {
     height: 14px;
     background: var(--orange-primary);
     border-radius: 2px;
-    box-shadow: 0 0 8px var(--orange-primary);
+    box-shadow: none;
 }
 
 .info-title-text {
@@ -596,13 +587,13 @@ body {
     color: var(--text-white);
     font-size: 12px;
     outline: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .search-input-wrap input:focus {
     border-color: var(--border-orange);
     background: rgba(18, 24, 38, 0.95);
-    box-shadow: 0 0 10px var(--orange-glow-soft);
+    box-shadow: none;
 }
 
 .search-input-wrap input::placeholder {
@@ -724,7 +715,7 @@ body {
     justify-content: center;
     padding: 6px;
     cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -732,13 +723,37 @@ body {
     background: linear-gradient(135deg, rgba(38, 46, 64, 0.85) 0%, rgba(24, 28, 42, 0.95) 100%);
     border-color: rgba(255, 123, 0, 0.55);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 123, 0, 0.32);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
 }
 
 .inv-slot.active-selected {
     background: var(--bg-slot-active);
     border-color: var(--orange-bright);
-    box-shadow: 0 0 18px var(--orange-glow);
+    box-shadow: none;
+}
+
+.inv-slot.is-equipped {
+    background: rgba(255, 107, 26, 0.14);
+    border: 1.5px solid #ffad5a;
+}
+
+.slot-equipped-badge {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ecfdf5;
+    background: rgba(16, 185, 129, 0.85);
+    border: 1px solid #34d399;
+    padding: 1px 5px;
+    border-radius: 3px;
+    z-index: 4;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .inv-slot.empty {
@@ -838,7 +853,7 @@ body {
 .slot-icon-wrap svg {
     width: 34px;
     height: 34px;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+    
 }
 
 /* FiveM Style PNG Item Image */
@@ -847,7 +862,7 @@ body {
     height: 46px;
     object-fit: contain;
     image-rendering: -webkit-optimize-contrast;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    
     transition: filter 0.2s ease, transform 0.2s ease;
     user-select: none;
     -webkit-user-drag: none;
@@ -855,7 +870,7 @@ body {
 }
 
 .inv-slot:hover .slot-item-img {
-    filter: drop-shadow(0 6px 14px rgba(255, 123, 0, 0.55));
+    
 }
 
 /* Popup Header Thumbnail */
@@ -876,7 +891,7 @@ body {
     width: 38px;
     height: 38px;
     object-fit: contain;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    
 }
 
 /* Item Title Text */
@@ -900,7 +915,7 @@ body {
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 700;
-    color: #10b981;
+    color: #ffad5a;
     background: rgba(16, 185, 129, 0.15);
     border: 1px solid rgba(16, 185, 129, 0.3);
     padding: 1px 4px;
@@ -970,13 +985,13 @@ body {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-secondary-orange:hover {
     background: var(--orange-primary);
     color: #fff;
-    box-shadow: 0 0 14px var(--orange-glow);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -989,7 +1004,7 @@ body {
     background: rgba(14, 18, 28, 0.98);
     border: 1px solid var(--border-orange-bright);
     border-radius: var(--radius-md);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), var(--shadow-orange);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
     padding: 14px;
     animation: popupFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1155,7 +1170,7 @@ body {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
     border: 1px solid var(--border-subtle);
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-white);
@@ -1177,12 +1192,12 @@ body {
     background: linear-gradient(135deg, var(--orange-dark), var(--orange-primary));
     border-color: var(--orange-bright);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(255, 123, 0, 0.35);
+    box-shadow: none;
 }
 
 .btn-action.orange-btn:hover {
     background: linear-gradient(135deg, var(--orange-primary), var(--orange-bright));
-    box-shadow: 0 6px 18px rgba(255, 123, 0, 0.5);
+    box-shadow: none;
 }
 
 .btn-action.btn-transfer {
@@ -1197,7 +1212,7 @@ body {
 .btn-action.btn-drop:hover {
     border-color: rgba(239, 68, 68, 0.6);
     background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* ==========================================================================
@@ -1220,7 +1235,7 @@ body {
 
 .orange-border {
     border: 1px solid var(--border-orange-bright);
-    box-shadow: var(--shadow-panel), var(--shadow-orange);
+    box-shadow: var(--shadow-panel);
 }
 
 .modal-header {
@@ -1287,7 +1302,7 @@ body {
 
 .styled-select:focus, .styled-input:focus {
     border-color: var(--border-orange);
-    box-shadow: 0 0 10px var(--orange-glow-soft);
+    box-shadow: none;
 }
 
 .styled-select option {
@@ -1328,12 +1343,12 @@ body {
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 123, 0, 0.35);
+    box-shadow: none;
 }
 
 .btn-primary-orange:hover {
     background: linear-gradient(135deg, var(--orange-primary), var(--orange-bright));
-    box-shadow: 0 6px 16px rgba(255, 123, 0, 0.5);
+    box-shadow: none;
 }
 
 /* ==========================================================================
@@ -1374,7 +1389,7 @@ body {
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .hint-close-btn:hover {

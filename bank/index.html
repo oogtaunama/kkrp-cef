@@ -33,6 +33,7 @@
         }
     </script>
 
+    <link rel="stylesheet" href="../common/common.css">
     <style>
         * {
             user-select: none;
@@ -55,10 +56,8 @@
         .bank-screen {
             width: 100vw;
             height: 100vh;
-            background: rgba(10, 12, 16, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            display: none;
+            background: rgba(13, 15, 19, 0.72);
+display: none;
             justify-content: center;
             align-items: center;
             position: fixed;
@@ -72,9 +71,7 @@
             width: 1120px;
             height: 680px;
             background: rgba(15, 17, 23, 0.95);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 122, 24, 0.28);
+border: 1px solid rgba(255, 122, 24, 0.28);
             border-radius: 18px;
             box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85);
             display: flex;
@@ -114,7 +111,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 20px;
         }
 
@@ -147,7 +144,7 @@
             font-weight: 600;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             align-items: center;
             gap: 12px;
@@ -159,9 +156,9 @@
         }
 
         .nav-item.active {
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             color: #ffffff;
-            box-shadow: 0 6px 20px rgba(255, 122, 24, 0.4);
+            box-shadow: none;
         }
 
         .user-profile-mini {
@@ -175,7 +172,7 @@
         .user-avatar {
             width: 38px;
             height: 38px;
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -209,14 +206,14 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             z-index: 10;
         }
 
         .close-btn:hover {
             background: rgba(239, 68, 68, 0.2);
             border-color: rgba(239, 68, 68, 0.5);
-            color: #ef4444;
+            color: #e5484d;
             transform: scale(1.05);
         }
 
@@ -273,10 +270,10 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 3px; height: 100%;
-            background: #ff7a18;
+            background: #ff6b1a;
         }
 
-        .balance-card.cash::after { background: #2ed573; }
+        .balance-card.cash::after { background: #34c77b; }
         .balance-card.savings::after { background: #3498db; }
 
         .balance-label {
@@ -309,7 +306,7 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -323,7 +320,7 @@
         }
 
         .btn-action i {
-            color: #ff9e44;
+            color: #ffad5a;
         }
 
         /* Transactions List */
@@ -369,8 +366,8 @@
             font-size: 14px;
         }
 
-        .tx-icon.deposit { background: rgba(46, 213, 115, 0.15); color: #2ed573; }
-        .tx-icon.withdraw { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .tx-icon.deposit { background: rgba(46, 213, 115, 0.15); color: #34c77b; }
+        .tx-icon.withdraw { background: rgba(239, 68, 68, 0.15); color: #e5484d; }
         .tx-icon.transfer { background: rgba(52, 152, 219, 0.15); color: #3498db; }
 
         .tx-title {
@@ -389,8 +386,8 @@
             font-weight: 700;
         }
 
-        .tx-amount.positive { color: #2ed573; }
-        .tx-amount.negative { color: #ef4444; }
+        .tx-amount.positive { color: #34c77b; }
+        .tx-amount.negative { color: #e5484d; }
 
         /* Transfer Form */
         .form-card {
@@ -417,7 +414,7 @@
         }
 
         .form-input {
-            background: rgba(12, 14, 19, 0.8);
+            background: rgba(14, 16, 20, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             padding: 12px 16px;
@@ -428,18 +425,18 @@
         }
 
         .form-input:focus {
-            border-color: #ff7a18;
+            border-color: #ff6b1a;
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             border: none;
             color: #ffffff;
             padding: 14px;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 122, 24, 0.35);
+            box-shadow: none;
             transition: opacity 0.2s;
         }
 
@@ -452,8 +449,7 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
-            display: none;
+display: none;
             justify-content: center;
             align-items: center;
             z-index: 100;
@@ -479,14 +475,14 @@
             transform: translateX(-50%) translateY(50px);
             background: rgba(18, 22, 30, 0.95);
             border: 1px solid rgba(46, 213, 115, 0.4);
-            color: #2ed573;
+            color: #34c77b;
             padding: 12px 24px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             opacity: 0;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             z-index: 1000;
             display: flex;
             align-items: center;

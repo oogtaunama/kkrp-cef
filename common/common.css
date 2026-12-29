@@ -1,61 +1,125 @@
 /* ==========================================================================
    COMMON STYLING & DESIGN TOKENS - CEF UI (GTA SA-MP / open.mp)
-   Kota Kecilku Roleplay
+   Kota Kecilku Roleplay — NoPixel 4.0 Matte Carbon × Orange Edition
+   Ultra-Lightweight: Zero backdrop-filter blur, zero neon glow slop
    ========================================================================== */
 
 :root {
-    /* Color Palette (Cyber / Modern Dark Glass) */
-    --bg-base: #0b0f17;
-    --bg-glass-card: rgba(15, 23, 42, 0.78);
-    --bg-glass-card-hover: rgba(22, 32, 54, 0.88);
-    --bg-input: rgba(10, 15, 29, 0.65);
-    --bg-input-focus: rgba(15, 23, 42, 0.95);
+    /* ======================================================================
+       NoPixel 4.0 Canonical Tokens (--np-*)
+       ====================================================================== */
+    --np-surface-inset: #0d0f13;
+    --np-surface-panel: rgba(15, 17, 22, 0.93);
+    --np-surface-card: rgba(22, 25, 32, 0.95);
+    --np-surface-hover: rgba(31, 35, 44, 0.98);
+    --np-surface-elevated: rgba(26, 30, 38, 0.96);
 
-    /* Borders */
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-focus: rgba(45, 212, 191, 0.6);
-    --border-hover: rgba(255, 255, 255, 0.18);
+    /* Orange & Light Orange Brand Spectrum */
+    --np-orange: #ff6b1a;
+    --np-orange-mid: #ff8533;
+    --np-orange-deep: #d9520b;
+    --np-orange-light: #ffad5a;
+    --np-orange-pale: #ffd2a6;
 
-    /* Primary Accent (Emerald / Cyan Gradient) */
-    --primary: #10b981;
-    --primary-light: #2dd4bf;
-    --primary-dark: #059669;
-    --primary-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-    --primary-glow: rgba(45, 212, 191, 0.35);
+    /* Tints & Hairline Borders */
+    --np-orange-tint: rgba(255, 107, 26, 0.14);
+    --np-orange-tint-strong: rgba(255, 107, 26, 0.24);
+    --np-border-subtle: rgba(255, 255, 255, 0.08);
+    --np-border-medium: rgba(255, 255, 255, 0.14);
+    --np-border-orange: rgba(255, 133, 51, 0.35);
+    --np-border-orange-active: rgba(255, 173, 90, 0.65);
 
-    /* Secondary Accent */
-    --secondary: #6366f1;
-    --secondary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    /* Text Hierarchy */
+    --np-text: #f4f5f7;
+    --np-text-muted: #9da4b0;
+    --np-text-subtle: #626975;
 
-    /* Status Colors */
-    --success: #10b981;
-    --success-bg: rgba(16, 185, 129, 0.15);
-    --success-border: rgba(16, 185, 129, 0.4);
+    /* Semantic (Matte, Non-Neon) */
+    --np-success: #34c77b;
+    --np-success-bg: rgba(52, 199, 123, 0.14);
+    --np-success-border: rgba(52, 199, 123, 0.38);
 
-    --danger: #ef4444;
-    --danger-bg: rgba(239, 68, 68, 0.16);
-    --danger-border: rgba(239, 68, 68, 0.45);
+    --np-danger: #e5484d;
+    --np-danger-bg: rgba(229, 72, 77, 0.14);
+    --np-danger-border: rgba(229, 72, 77, 0.40);
 
-    --warning: #f59e0b;
-    --warning-bg: rgba(245, 158, 11, 0.15);
-    --warning-border: rgba(245, 158, 11, 0.4);
+    --np-warning: #ffad5a;
+    --np-warning-bg: rgba(255, 173, 90, 0.14);
+    --np-warning-border: rgba(255, 173, 90, 0.38);
 
-    /* Text Colors */
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --text-dark: #64748b;
+    --np-info: #ff8533;
+    --np-info-bg: rgba(255, 133, 51, 0.14);
+    --np-info-border: rgba(255, 133, 51, 0.38);
 
-    /* Typography & Radius */
-    --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 18px;
-    --radius-full: 9999px;
+    /* Radii (Architectural Sharp Precision) */
+    --np-radius-xs: 3px;
+    --np-radius-sm: 5px;
+    --np-radius-md: 8px;
+    --np-radius-lg: 10px;
+    --np-radius-full: 9999px;
 
-    /* Shadows & Glassmorphism Blur (Dinonaktifkan agar rendering CEF GTA SA 60 FPS tanpa lag) */
+    /* Depth & Elevation (Neutral, Zero Neon) */
+    --np-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --np-shadow-window: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --np-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --np-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.38);
+
+    /* Motion */
+    --np-ease: cubic-bezier(0.2, 0, 0, 1);
+    --np-transition: 0.15s cubic-bezier(0.2, 0, 0, 1);
+
+    /* Typography */
+    --np-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --np-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* ======================================================================
+       Legacy Variable Remap (Backward Compatibility for All Modules)
+       ====================================================================== */
+    --bg-base: var(--np-surface-inset);
+    --bg-glass-card: var(--np-surface-panel);
+    --bg-glass-card-hover: var(--np-surface-hover);
+    --bg-input: var(--np-surface-inset);
+    --bg-input-focus: var(--np-surface-card);
+
+    --border-subtle: var(--np-border-subtle);
+    --border-focus: var(--np-border-orange-active);
+    --border-hover: var(--np-border-medium);
+
+    --primary: var(--np-orange);
+    --primary-light: var(--np-orange-light);
+    --primary-dark: var(--np-orange-deep);
+    --primary-gradient: linear-gradient(135deg, #ff6b1a 0%, #ffad5a 100%);
+    --primary-glow: rgba(255, 107, 26, 0.22);
+
+    --secondary: var(--np-orange-mid);
+    --secondary-gradient: linear-gradient(135deg, #d9520b 0%, #ff8533 100%);
+
+    --success: var(--np-success);
+    --success-bg: var(--np-success-bg);
+    --success-border: var(--np-success-border);
+
+    --danger: var(--np-danger);
+    --danger-bg: var(--np-danger-bg);
+    --danger-border: var(--np-danger-border);
+
+    --warning: var(--np-warning);
+    --warning-bg: var(--np-warning-bg);
+    --warning-border: var(--np-warning-border);
+
+    --text-main: var(--np-text);
+    --text-muted: var(--np-text-muted);
+    --text-dark: var(--np-text-subtle);
+
+    --font-family: var(--np-font);
+    --radius-sm: var(--np-radius-sm);
+    --radius-md: var(--np-radius-md);
+    --radius-lg: var(--np-radius-lg);
+    --radius-full: var(--np-radius-full);
+
+    /* Blur intentionally disabled for 60+ FPS CEF rendering in GTA SA */
     --glass-blur: none;
-    --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(16, 185, 129, 0.08);
-    --shadow-dropdown: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-card: var(--np-shadow-card), var(--np-inset-top);
+    --shadow-dropdown: var(--np-shadow-sm);
 }
 
 /* ==========================================================================
@@ -65,7 +129,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: var(--font-family);
+    font-family: var(--np-font);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -74,48 +138,46 @@ html, body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    background: transparent !important; /* CRITICAL: Menampilkan dunia game 3D GTA di belakang UI */
-    color: var(--text-main);
+    background: transparent !important; /* CRITICAL: Menampilkan dunia game 3D GTA */
+    color: var(--np-text);
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
 }
 
-/* Custom Scrollbars */
+/* Custom Slim Scrollbars (NoPixel 4.0) */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 4px;
+    height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: var(--radius-full);
+    background: rgba(13, 15, 19, 0.55);
+    border-radius: var(--np-radius-full);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: var(--np-radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-light);
+    background: var(--np-orange-mid);
 }
 
-/* Base Glass Containers */
+/* Base Matte Carbon Panel (No Blur, Zero Neon) */
 .glass-panel {
-    background: var(--bg-glass-card);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-card);
-    border-radius: var(--radius-lg);
+    background: var(--np-surface-panel);
+    border: 1px solid var(--np-border-subtle);
+    box-shadow: var(--np-shadow-window), var(--np-inset-top);
+    border-radius: var(--np-radius-lg);
 }
 
-/* Keyframe Animations */
+/* Lightweight GPU-Cheap Keyframe Animations */
 @keyframes fadeInScale {
     from {
         opacity: 0;
-        transform: scale(0.96) translateY(8px);
+        transform: scale(0.97) translateY(6px);
     }
     to {
         opacity: 1;
@@ -130,7 +192,7 @@ html, body {
     }
     to {
         opacity: 0;
-        transform: scale(0.96) translateY(8px);
+        transform: scale(0.97) translateY(6px);
     }
 }
 
@@ -139,13 +201,8 @@ html, body {
     100% { transform: rotate(360deg); }
 }
 
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
-    50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.5); }
-}
-
 @keyframes shakeAlert {
     0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
 }

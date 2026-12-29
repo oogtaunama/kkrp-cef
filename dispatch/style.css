@@ -1,16 +1,16 @@
 /**
  * KKRP Police Dispatch - FiveM NoPixel Orange Glassmorphism
- * Palet Warna: Oranye Muda (#ff9e44) & Oranye Hangat (#ff7a18)
+ * Palet Warna: Oranye Muda (#ffad5a) & Oranye Hangat (#ff6b1a)
  */
 
 :root {
-    --primary-orange: #ff9e44;
-    --primary-orange-warm: #ff7a18;
+    --primary-orange: #ffad5a;
+    --primary-orange-warm: #ff6b1a;
     --primary-orange-glow: rgba(255, 122, 24, 0.35);
     --primary-orange-subtle: rgba(255, 158, 68, 0.12);
     --primary-orange-border: rgba(255, 158, 68, 0.35);
 
-    --bg-dark-base: rgba(12, 14, 18, 0.95);
+    --bg-dark-base: rgba(14, 16, 20, 0.95);
     --bg-card: rgba(22, 26, 35, 0.75);
     --bg-card-hover: rgba(32, 38, 52, 0.9);
     --border-glass: rgba(255, 255, 255, 0.08);
@@ -20,7 +20,7 @@
     --text-muted: #64748b;
 
     --status-success: #10b981;
-    --status-danger: #ef4444;
+    --status-danger: #e5484d;
     --status-warning: #f59e0b;
 
     --font-heading: 'Chakra Petch', sans-serif;
@@ -62,8 +62,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     justify-content: center;
     padding: 24px;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(14px);
-    position: fixed;
+position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
@@ -77,7 +76,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     background: var(--bg-dark-base);
     border: 1px solid var(--border-glass);
     border-radius: 16px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -97,7 +96,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     right: 10%;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--primary-orange), var(--primary-orange-warm), transparent);
-    box-shadow: 0 0 16px var(--primary-orange);
+    box-shadow: none;
 }
 
 /* Header */
@@ -161,15 +160,15 @@ body.in-game:not(.active) .dispatch-wrapper {
     border-radius: 8px;
     font-size: 11px;
     font-weight: 700;
-    color: #22c55e;
+    color: #34c77b;
 }
 
 .live-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 8px #22c55e;
+    background: #34c77b;
+    box-shadow: none;
 }
 
 .btn-close-dispatch {
@@ -183,12 +182,12 @@ body.in-game:not(.active) .dispatch-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-close-dispatch:hover {
     background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* Feed Area */
@@ -211,7 +210,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dispatch-card:hover {
@@ -221,11 +220,11 @@ body.in-game:not(.active) .dispatch-wrapper {
 }
 
 .dispatch-card.priority-high {
-    border-left-color: #ef4444;
+    border-left-color: #e5484d;
 }
 
 .dispatch-card.attached {
-    border-color: #22c55e;
+    border-color: #34c77b;
     background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(22, 26, 35, 0.85));
 }
 
@@ -249,7 +248,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     font-weight: 700;
 }
 
-.code-red { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
+.code-red { background: rgba(239, 68, 68, 0.2); color: #e5484d; border: 1px solid rgba(239, 68, 68, 0.4); }
 .code-orange { background: rgba(255, 158, 68, 0.2); color: var(--primary-orange); border: 1px solid var(--primary-orange-border); }
 .code-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
 
@@ -294,7 +293,7 @@ body.in-game:not(.active) .dispatch-wrapper {
 }
 
 .units-attached-text b {
-    color: #22c55e;
+    color: #34c77b;
 }
 
 .btn-group {
@@ -307,7 +306,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-warm));
     border: none;
     border-radius: 6px;
-    color: #0c0e12;
+    color: #0d0f13;
     font-family: var(--font-heading);
     font-size: 12px;
     font-weight: 700;
@@ -315,7 +314,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-attach:hover {
@@ -334,7 +333,7 @@ body.in-game:not(.active) .dispatch-wrapper {
 
 .btn-dismiss:hover {
     background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    color: #e5484d;
 }
 
 /* Footer Controls */
@@ -384,7 +383,7 @@ body.in-game:not(.active) .dispatch-wrapper {
 .mini-alert-card {
     background: rgba(14, 18, 26, 0.96);
     border: 1px solid var(--primary-orange-border);
-    border-left: 4px solid #ef4444;
+    border-left: 4px solid #e5484d;
     border-radius: 12px;
     padding: 14px 16px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
@@ -432,7 +431,7 @@ body.in-game:not(.active) .dispatch-wrapper {
     background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-warm));
     border: none;
     border-radius: 6px;
-    color: #0c0e12;
+    color: #0d0f13;
     font-family: var(--font-heading);
     font-size: 11px;
     font-weight: 700;

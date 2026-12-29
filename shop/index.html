@@ -13,6 +13,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
+    <link rel="stylesheet" href="../common/common.css">
     <style>
         * {
             margin: 0;
@@ -47,9 +48,7 @@
             width: 1120px;
             height: 700px;
             background: rgba(15, 17, 23, 0.95);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 122, 24, 0.28);
+border: 1px solid rgba(255, 122, 24, 0.28);
             border-radius: 16px;
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
             display: flex;
@@ -88,7 +87,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 22px;
         }
 
@@ -115,14 +114,14 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             font-size: 16px;
         }
 
         .btn-close-shop:hover {
             background: rgba(239, 68, 68, 0.15);
             border-color: rgba(239, 68, 68, 0.4);
-            color: #ef4444;
+            color: #e5484d;
         }
 
         /* Shop Body Layout */
@@ -157,7 +156,7 @@
             justify-content: space-between;
             height: 190px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
         }
 
         .product-card:hover {
@@ -182,7 +181,7 @@
         }
 
         .product-price {
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 15px;
             font-weight: 700;
         }
@@ -199,7 +198,7 @@
             max-height: 64px;
             max-width: 64px;
             object-fit: contain;
-            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+            
             transition: transform 0.2s ease;
         }
 
@@ -222,7 +221,7 @@
 
         .product-visual .fa-icon {
             font-size: 42px;
-            color: #ff9e44;
+            color: #ffad5a;
         }
 
         .product-footer {
@@ -251,7 +250,7 @@
         .btn-add-cart {
             background: rgba(255, 122, 24, 0.15);
             border: 1px solid rgba(255, 122, 24, 0.35);
-            color: #ff9e44;
+            color: #ffad5a;
             width: 32px;
             height: 32px;
             border-radius: 8px;
@@ -259,14 +258,14 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             font-size: 14px;
         }
 
         .product-card:hover .btn-add-cart {
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(255, 122, 24, 0.4);
+            box-shadow: none;
         }
 
         /* Right Side: Shopping Cart Panel */
@@ -340,7 +339,7 @@
 
         .cart-item-visual .fa-icon {
             font-size: 18px;
-            color: #ff9e44;
+            color: #ffad5a;
         }
 
         .cart-item-info {
@@ -358,7 +357,7 @@
         }
 
         .cart-item-info p {
-            color: #ff9e44;
+            color: #ffad5a;
             font-size: 12px;
             font-weight: 600;
         }
@@ -381,7 +380,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
         }
 
         .qty-btn:hover {
@@ -420,7 +419,7 @@
         }
 
         .summary-row.total span:last-child {
-            color: #ff9e44;
+            color: #ffad5a;
         }
 
         .checkout-actions {
@@ -437,7 +436,7 @@
             font-weight: 600;
             cursor: pointer;
             border: none;
-            transition: all 0.2s;
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -447,7 +446,7 @@
         .btn-card {
             background: rgba(255, 122, 24, 0.15);
             border: 1px solid rgba(255, 122, 24, 0.4);
-            color: #ff9e44;
+            color: #ffad5a;
         }
 
         .btn-card:hover {
@@ -455,9 +454,9 @@
         }
 
         .btn-cash {
-            background: linear-gradient(135deg, #ff7a18, #ff9e44);
+            background: linear-gradient(135deg, #ff6b1a, #ffad5a);
             color: #ffffff;
-            box-shadow: 0 4px 15px rgba(255, 122, 24, 0.35);
+            box-shadow: none;
         }
 
         .btn-cash:hover {
@@ -472,14 +471,14 @@
             transform: translateX(-50%) translateY(50px);
             background: rgba(18, 22, 30, 0.96);
             border: 1px solid rgba(46, 213, 115, 0.4);
-            color: #2ed573;
+            color: #34c77b;
             padding: 12px 24px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             opacity: 0;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1), opacity 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
             z-index: 1000;
             pointer-events: none;
             display: flex;

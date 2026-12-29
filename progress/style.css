@@ -1,5 +1,11 @@
+/* ==========================================================================
+   KOTA KECILKU ROLEPLAY - PROGRESS BAR (NoPixel 4.0 Matte Carbon × Orange)
+   Ultra-Lightweight: Zero blur, zero drop-shadow filters, crisp tabular UI
+   ========================================================================== */
+
 * {
     user-select: none;
+    -webkit-user-select: none;
     -webkit-user-drag: none;
     box-sizing: border-box;
     margin: 0;
@@ -11,73 +17,69 @@ body, html {
     height: 100%;
     background: transparent !important;
     overflow: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--np-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
-/* Frameless floating container - absolutely NO background card and NO border */
 .progress-wrapper {
     position: absolute;
-    bottom: 75px;
+    bottom: 72px;
     left: 50%;
     transform: translateX(-50%);
-    width: 380px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
+    width: 340px;
+    background: rgba(14, 16, 20, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 2px solid #ff6b1a;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    padding: 9px 12px 10px;
     z-index: 100;
     pointer-events: none;
 }
 
-/* Header row: Text on left, Percentage on right with strong drop shadow for legibility in game */
 .progress-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #ffffff;
-    font-size: 13.5px;
-    font-weight: 600;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.7);
-    letter-spacing: 0.3px;
+    color: #f4f5f7;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .progress-info span#progText {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 300px;
+    max-width: 260px;
 }
 
 .progress-percent {
-    color: #ffb347;
+    color: #ffad5a;
     font-variant-numeric: tabular-nums;
-    font-weight: 700;
+    font-weight: 800;
+    font-size: 12px;
 }
 
-/* Chevron / Arrow Track */
 .chevron-track {
     display: flex;
-    gap: 3px;
+    gap: 2.5px;
     width: 100%;
     background: transparent;
     border: none;
 }
 
-/* Individual Chevron Segment */
 .chevron-item {
     flex: 1;
-    height: 9px;
-    background: rgba(255, 255, 255, 0.16);
-    clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
-    transition: background 0.1s ease, filter 0.1s ease;
-    will-change: background, filter;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    clip-path: polygon(78% 0%, 100% 50%, 78% 100%, 0% 100%, 22% 50%, 0% 0%);
+    transition: background-color 0.09s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Active glowing orange state */
 .chevron-item.active {
-    background: linear-gradient(90deg, #FF7A18 0%, #FFB347 100%);
-    filter: drop-shadow(0 0 6px rgba(255, 122, 24, 0.85));
+    background: linear-gradient(90deg, #ff6b1a 0%, #ffad5a 100%);
 }
 
 /* Dev Test Container (Only visible outside game in dev preview) */
@@ -89,19 +91,18 @@ body, html {
 }
 
 .dev-btn {
-    background: linear-gradient(135deg, #FF7A18 0%, #FF9B3D 100%);
-    color: #ffffff;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 600;
+    background: #ff6b1a;
+    color: #0d0f13;
+    border: 1px solid #ff8533;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-    transition: transform 0.15s ease, filter 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1), transform 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dev-btn:hover {
-    filter: brightness(1.1);
+    background: #ff8533;
     transform: translateY(-1px);
 }
